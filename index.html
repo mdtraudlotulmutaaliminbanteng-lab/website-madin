@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplikasi Madin - MDT Raudlotul Muta'alimin</title>
+<style>
+@font-face{font-family:'Diwani Letter';src:url('DiwaniLetter.ttf') format('truetype'),url('DiwaniLetter.woff') format('woff'),url('A.Diwani.ttf') format('truetype');font-weight:normal}
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;display:flex}
+.sidebar{width:230px;background:#0f5132;color:#fff;height:100vh;padding:15px;position:fixed;top:0;left:0;text-align:center;overflow-y:auto;overflow-x:hidden;z-index:99}
+.sidebar img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid #fff;background:#fff}
+.sidebar h3{font-size:15px;line-height:1.4;margin:10px 0 0}.sidebar small{opacity:.8}
+.sidebar button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:11px;border-radius:8px;cursor:pointer;font-size:14px;margin-top:5px}
+.sidebar button.active,.sidebar button:hover{background:#fff;color:#0f5132;font-weight:bold}
+.main{margin-left:230px;padding:20px;flex:1}.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px #0001;margin-bottom:15px}
+input,select,textarea{padding:9px;width:100%;margin:2px 0 8px;border:1px solid #ddd;border-radius:8px}
+.lbl{font-size:12px;font-weight:bold;color:#0f5132;margin-top:6px;display:block}
+.btn{background:#0f5132;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+.btn2{background:#198754}.btnR{background:#dc3545}.btnK{font-size:12px;padding:5px 10px}.btnY{background:#ffc107;color:#000}.btnB{background:#1565c0}
+.wrap-tabel{overflow-x:auto;border:1px solid #ddd;border-radius:8px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid #ddd;padding:9px;font-size:13px;word-wrap:break-word}
+th{background:#0f5132;color:#fff;text-align:center}td{vertical-align:middle}
+table.tabel-santri th:first-child, table.tabel-santri td:first-child{width:26%;text-align:left}
+table.tabel-santri th, table.tabel-santri td:not(:first-child){width:9.25%;text-align:center}
+table.tabel-santri td b{font-size:16px}
+table.tabel-data{table-layout:auto;min-width:900px}
+table.tabel-data th, table.tabel-data td{padding:8px 7px;font-size:13px;word-break:break-word;vertical-align:top}
+table.tabel-data th{white-space:nowrap}
+table.tabel-data td [contenteditable]{display:block;min-width:60px;word-break:break-all}
+table.tabel-nilai{min-width:700px}table.tabel-nilai td input{margin:0;padding:7px;text-align:center;font-weight:bold}
+table.tabel-rekap{min-width:1100px}table.tabel-rekap th,table.tabel-rekap td{text-align:center;padding:8px 5px;font-size:13px}
+table.tabel-rekap td:nth-child(2){text-align:left;min-width:150px;font-weight:bold}
+table.tabel-rekap th[contenteditable]{cursor:text;background:#145a36}
+table.tabel-rekap th[contenteditable]:hover{background:#ffca28;color:#000}
+.predA{background:#d4edda}.predB{background:#fff3cd}.predC{background:#ffe0b2}.predD{background:#f8d7da}
+.logo-profil{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #0f5132;background:#fff}
+.header-profil{display:flex;gap:15px;align-items:center}
+[contenteditable]{outline:none;border:1px dashed transparent;border-radius:4px}
+[contenteditable]:hover{border-color:#aaa;background:#fffbe6}
+[contenteditable]:focus{border-color:#0f5132;background:#ffffcc}
+.label{width:220px;background:#f8f9fa;font-weight:bold}
+.hint{font-size:12px;color:#666;background:#fff3cd;padding:10px;border-radius:8px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.bigstat{display:flex;gap:12px;flex-wrap:wrap}.bigstat .box{flex:1;min-width:140px;background:#0f5132;color:#fff;padding:20px;border-radius:12px;text-align:center}.bigstat .box:nth-child(2){background:#b7791f}.bigstat .box:nth-child(3){background:#1565c0}.bigstat .box:nth-child(4){background:#6a1b9a}.bigstat b{font-size:36px;display:block}
+.auto{font-size:11px;background:#198754;color:#fff;padding:2px 7px;border-radius:10px}
+.jadwal-hari{margin-bottom:18px}.jadwal-hari h4{background:#0f5132;color:#fff;padding:8px 12px;border-radius:8px 8px 0 0;margin:0}
+.jadwal-hari table{margin:0}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.album-item{border:1px solid #ddd;border-radius:12px;overflow:hidden;background:#fff}
+.album-item img{width:100%;height:160px;object-fit:cover;display:block;cursor:pointer}
+.album-item .cap{padding:10px}.album-item .cap b{display:block;font-size:14px}.album-item .cap small{color:#666}
+.visi-box{background:linear-gradient(135deg,#0f5132,#198754);color:#fff;padding:20px;border-radius:12px;text-align:center}
+.visi-box h3{margin:0 0 8px}.visi-box p{font-size:16px;line-height:1.6;margin:0;font-style:italic}
+.misi-item{display:flex;gap:10px;align-items:flex-start;background:#f8f9fa;padding:10px 12px;border-radius:8px;margin-bottom:8px;border-left:4px solid #0f5132}
+.misi-item b{background:#0f5132;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.pengumuman-item{background:#fff3cd;border-left:5px solid #ffc107;padding:12px;border-radius:8px;margin-bottom:10px}
+.pengumuman-item.penting{background:#f8d7da;border-left-color:#dc3545}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff}.bLunas{background:#198754}.bBelum{background:#dc3545}.bHadir{background:#198754}.bSakit{background:#ffc107;color:#000}.bIzin{background:#1565c0}.bAlpa{background:#dc3545}
+.dok-item{border:1px solid #ddd;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:flex-start;background:#fff;margin-bottom:10px}
+.dok-icon{font-size:36px}
+@page{size:A4 portrait;margin:0}
+.rapor{width:210mm;height:297mm;max-width:210mm;margin:0 auto;background:#fff;padding:12mm 14mm 10mm;border:1px solid #ddd;position:relative;overflow:hidden;page-break-after:always;break-inside:avoid!important;page-break-inside:avoid!important;box-sizing:border-box}
+.rapor::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:url('logo.jpg') center center/110mm 110mm no-repeat;opacity:.08;z-index:0;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rapor>*{position:relative;z-index:1}
+.rapor h2,.rapor h3{text-align:center;margin:2px 0}
+.rapor table{margin:5px 0}.rapor th,.rapor td{padding:5px 6px;font-size:12px}
+.rapor .ident td{border:0;padding:2px 5px;font-size:12px}
+.rapor h4{font-size:13px;margin:10px 0 4px}
+.arab{font-family:'Diwani Letter','A. Diwani','Traditional Arabic',Arial;font-size:34px;line-height:1.6;text-align:center;direction:rtl;margin:8px 0}
+.ttd{display:flex;justify-content:space-between;margin-top:25px;text-align:center}
+.ttd div{width:40%}
+@media(max-width:700px){.sidebar{position:relative;width:100%;height:auto;max-height:320px;overflow-y:auto}.main{margin:0}body{display:block}.label{width:120px}.row{flex-direction:column}.header-profil{flex-direction:column;text-align:center}}
+@media print{
+@page{size:A4 portrait;margin:0}
+html,body{margin:0!important;padding:0!important;background:#fff!important}
+body *{visibility:hidden!important}
+#areaCetak,#areaCetak *{visibility:visible!important}
+#areaCetak{position:absolute!important;top:0!important;left:0!important;margin:0!important;padding:0!important;width:210mm!important}
+.sidebar,.main .page,#cetak>h2,#cetak .card{display:none!important}
+#cetak{display:block!important}
+[contenteditable]{border:0!important;background:transparent!important}
+.rapor{border:0!important;padding:12mm 14mm 10mm!important;margin:0!important;width:210mm!important;height:297mm!important;page-break-after:always!important;break-inside:avoid!important;overflow:hidden!important;visibility:visible!important}
+.rapor:last-child{page-break-after:auto!important}
+.rapor::before{opacity:.08!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;visibility:visible!important}
+}
+</style></head>
+<body>
+<div class="sidebar">
+<img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
+<h3>MDT RAUDLOTUL MUTA'ALIMIN</h3><small>Banteng - Tersono - Batang</small><hr>
+<button onclick="show('home',this)" class="active">🏠 Beranda</button>
+<button onclick="show('pengumuman',this)">📢 Pengumuman</button>
+<button onclick="window.location.href='berita-fix.html'">📰 Berita</button>
+<button onclick="show('profil',this)">🏫 Profil Lembaga</button>
+<button onclick="show('visimisi',this)">🎯 Visi Misi</button>
+<button onclick="show('santri',this)">👳 Data Santri</button>
+<button onclick="show('ustadz',this)">🧕 Data Ustadz</button>
+<button onclick="show('absen',this)">✅ Absen Santri</button>
+<button onclick="show('tagihan',this)">💰 Tagihan Pembayaran</button>
+<button onclick="show('nilai',this)">📝 Input Nilai</button>
+<button onclick="show('rekap',this)">📊 Rekap Nilai</button>
+<button onclick="show('mapel',this)">📚 Kelola Mapel Per Kelas</button>
+<button onclick="show('jadwal',this)">📅 Jadwal Pelajaran</button>
+<button onclick="show('dokumen',this)">📄 Dokumen & Soal Ujian</button>
+<button onclick="show('album',this)">📸 Album Foto</button>
+<button onclick="show('backup',this)">💾 Backup Data</button>
+<button onclick="show('cetak',this)">🖨️ Cetak Rapor</button>
+</div>
+<div class="main">
+<div id="home" class="page"><h2>Beranda</h2>
+<div class="card"><div class="header-profil"><img src="logo.jpg" class="logo-profil" style="width:80px;height:80px" onerror="this.style.display='none'"><div><b>MADRASAH DINIYAH TAKMILIYAH<br>RAUDLOTUL MUTA'ALIMIN<br>311233250278</b><br>Dk Banteng Rt 03 / Rw 01, Desa Banteng, Kec. Tersono, Kab. Batang</div></div></div>
+<div class="card"><b>📢 Pengumuman Terbaru</b><div id="pengumumanHome" style="margin-top:10px"></div></div>
+<div class="card"><div id="visiHome"></div></div>
+<div class="bigstat"><div class="box"><b id="totalSantriHome">0</b><small>TOTAL SANTRI</small></div><div class="box"><b id="totalUstadzHome">0</b><small>TOTAL USTADZ</small></div><div class="box"><b>8</b><small>KELAS</small><br><span style="font-size:11px">Sifir A - Kelas 6</span></div><div class="box"><b id="totalTagihanHome">Rp 0</b><small>TUNGGAKAN</small></div></div>
+<div class="card"><b>📸 Album Foto Terbaru</b><div id="albumHome" style="margin-top:10px"></div><button class="btn" style="margin-top:10px" onclick="show('album',document.querySelectorAll('.sidebar button')[13])">Lihat Semua Album →</button></div>
+<div class="card"><b>📅 Jadwal Dina Iki - <span id="hariIniLabel"></span></b><div id="jadwalHariIni" style="margin-top:10px"></div><button class="btn" style="margin-top:10px" onclick="show('jadwal',document.querySelectorAll('.sidebar button')[11])">Lihat Jadwal Lengkap →</button></div>
+<div class="card"><b>Jumlah Santri Per Kelas - Otomatis</b><div id="statKelasHome" style="margin-top:10px"></div></div></div>
+
+<div id="pengumuman" class="page" style="display:none"><h2>📢 Pengumuman</h2>
+<div class="card no-print"><b>➕ Buat Pengumuman Baru</b>
+<div class="row"><div><span class="lbl">Judul Pengumuman *</span><input id="pJudul" placeholder="Contoh: Libur Maulid Nabi"></div><div><span class="lbl">Tanggal</span><input id="pTgl" type="date"></div><div><span class="lbl">Penting?</span><select id="pPenting"><option value="0">Biasa</option><option value="1">⚠️ Penting / Mendesak</option></select></div></div>
+<span class="lbl">Isi Pengumuman</span><textarea id="pIsi" rows="3" placeholder="Tulis isi pengumuman..."></textarea>
+<button class="btn btn2" onclick="addPengumuman()">+ Tampilkan Pengumuman</button></div>
+<div class="card"><b>Daftar Pengumuman (<span id="jmlPengumuman">0</span>)</b><div id="listPengumuman" style="margin-top:12px"></div></div></div>
+
+<div id="profil" class="page" style="display:none"><h2>Profil Madrasah</h2>
+<div class="card no-print hint">✏️ Klik tulisan e langsung iso diketik.</div>
+<div class="card no-print"><button class="btn btn2" onclick="saveProfil()">💾 Simpan Profil</button> <button class="btn" onclick="window.print()">🖨️ Print / PDF</button></div>
+<div class="card" id="profilArea">
+<div class="header-profil"><img src="logo.jpg" class="logo-profil" onerror="this.style.display='none'"><div><h3 contenteditable="true" style="margin:0">MADRASAH DINIYAH TAKMILIYAH<br>RAUDLOTUL MUTA'ALIMIN<br><span style="font-size:16px">311233250278</span></h3><p><span contenteditable="true">Dk Banteng Rt 03 / Rw 01, Desa Banteng, Kec. Tersono, Kab. Batang, Jawa Tengah 51272</span></p></div></div>
+<h4>I. IDENTITAS MADIN</h4>
+<table><tr><td class="label">Nama Sekolah</td><td contenteditable="true">Madrasah Diniyah Raudlotul Muta'alimin</td></tr><tr><td class="label">NSMADIN</td><td contenteditable="true">311233250278</td></tr><tr><td class="label">Alamat</td><td contenteditable="true">Dk Banteng Rt 03 / Rw 01</td></tr><tr><td class="label">Desa</td><td contenteditable="true">Banteng</td></tr><tr><td class="label">Kecamatan</td><td contenteditable="true">Tersono</td></tr><tr><td class="label">Kabupaten</td><td contenteditable="true">Batang</td></tr><tr><td class="label">Provinsi</td><td contenteditable="true">Jawa Tengah</td></tr><tr><td class="label">Pertama Didirikan</td><td contenteditable="true">04 JANUARI 1993</td></tr><tr><td class="label">No. AHU</td><td contenteditable="true">AHU-0033050.AH.01.07.TAHUN 2015</td></tr><tr><td class="label">No Telpon</td><td contenteditable="true">085328083525</td></tr></table>
+<h4>II. IDENTITAS KEPALA MADRASAH</h4>
+<table><tr><td class="label">Nama Kepala</td><td contenteditable="true">MUHTADIN ASROR</td></tr><tr><td class="label">NIP</td><td contenteditable="true">-</td></tr><tr><td class="label">Pendidikan Terakhir</td><td contenteditable="true">SLTA</td></tr><tr><td class="label">Alamat</td><td contenteditable="true">Rt 01 Rw 01 Desa Banteng Kec. Tersono Kab. Batang</td></tr><tr><td class="label">Nomor Hp</td><td contenteditable="true">085226512422</td></tr><tr><td class="label">Tahun Ajaran</td><td contenteditable="true">2026/2027</td></tr><tr><td class="label">Semester</td><td contenteditable="true">Ganjil</td></tr></table>
+<h4>Jumlah Santri <span class="auto">OTOMATIS</span></h4>
+<div class="wrap-tabel"><table class="tabel-santri"><tr><th>Uraian</th><th>Sifir A</th><th>Sifir B</th><th>Kelas 1</th><th>Kelas 2</th><th>Kelas 3</th><th>Kelas 4</th><th>Kelas 5</th><th>Kelas 6</th></tr>
+<tr><td>Jumlah Santri Total - Laki-laki</td><td><b id="cL_SifirA">0</b></td><td><b id="cL_SifirB">0</b></td><td><b id="cL_1">0</b></td><td><b id="cL_2">0</b></td><td><b id="cL_3">0</b></td><td><b id="cL_4">0</b></td><td><b id="cL_5">0</b></td><td><b id="cL_6">0</b></td></tr>
+<tr><td>Jumlah Santri Total - Perempuan</td><td><b id="cP_SifirA">0</b></td><td><b id="cP_SifirB">0</b></td><td><b id="cP_1">0</b></td><td><b id="cP_2">0</b></td><td><b id="cP_3">0</b></td><td><b id="cP_4">0</b></td><td><b id="cP_5">0</b></td><td><b id="cP_6">0</b></td></tr>
+<tr><td>Jumlah Santri Total (L+P)</td><td><b id="cT_SifirA">0</b></td><td><b id="cT_SifirB">0</b></td><td><b id="cT_1">0</b></td><td><b id="cT_2">0</b></td><td><b id="cT_3">0</b></td><td><b id="cT_4">0</b></td><td><b id="cT_5">0</b></td><td><b id="cT_6">0</b></td></tr>
+<tr><td>Jumlah Rombel</td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td></tr></table></div></div></div>
+
+<div id="visimisi" class="page" style="display:none"><h2>🎯 Visi & Misi Madrasah</h2>
+<div class="card no-print hint">✏️ Klik Visi / Misi ne langsung iso diketik, terus klik Simpan.</div>
+<div class="card"><div class="visi-box"><h3>✨ VISI</h3><p contenteditable="true" id="visiText">Terwujudnya Santri yang Beriman, Bertaqwa, Berakhlakul Karimah, Cerdas, dan Berprestasi</p></div></div>
+<div class="card"><h3>📌 MISI</h3><div id="listMisi"></div>
+<div class="row no-print" style="margin-top:10px"><div><span class="lbl">Tambah Misi Baru</span><input id="newMisi" placeholder="Tulis misi baru..."></div><div style="flex:0 0 160px;display:flex;align-items:flex-end"><button class="btn btn2" onclick="addMisi()">+ Tambah Misi</button></div></div>
+<div style="margin-top:12px"><button class="btn btn2" onclick="saveVisiMisi()">💾 Simpan Visi Misi</button> <button class="btn" onclick="resetVisiMisi()">↩️ Kembalikan ke Contoh</button></div></div>
+<div class="card"><h3>📖 Tujuan Madrasah</h3><p contenteditable="true" id="tujuanText" style="line-height:1.7">1. Membentuk santri yang mampu membaca Al-Qur'an dengan baik dan benar.<br>2. Menanamkan nilai-nilai keislaman dalam kehidupan sehari-hari.<br>3. Membina santri agar berakhlak mulia kepada orang tua, guru, dan masyarakat.<br>4. Mengembangkan potensi santri dalam bidang akademik dan keterampilan.</p><button class="btn btn2" onclick="saveVisiMisi()">💾 Simpan Tujuan</button></div></div>
+
+<div id="santri" class="page" style="display:none"><h2>Data Santri</h2>
+<div class="card no-print"><b>➕ Tambah Santri Baru</b>
+<div class="row"><div><span class="lbl">Nama Lengkap *</span><input id="fNama"></div><div><span class="lbl">Kelas</span><select id="fKelas"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><span class="lbl">L / P</span><select id="fJK"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div></div>
+<div class="row"><div><span class="lbl">Tempat Lahir</span><input id="fTempat"></div><div><span class="lbl">Tanggal Lahir</span><input id="fTgl" type="date"></div><div><span class="lbl">NIS (Madin)</span><input id="fNIS"></div></div>
+<div class="row"><div><span class="lbl">NISN</span><input id="fNISN"></div><div><span class="lbl">NIK</span><input id="fNIK"></div></div>
+<div class="row"><div><span class="lbl">Nama Orang Tua / Wali</span><input id="fOrtu"></div><div><span class="lbl">Alamat</span><input id="fAlamat"></div></div>
+<div class="row"><div><span class="lbl">📷 Foto Santri (opsional)</span><input id="fFoto" type="file" accept="image/*"><p style="font-size:11px;color:#666;margin:0">Foto bakal metu neng Lembar 1 Rapor.</p></div><div><span class="lbl">Preview</span><img id="previewFoto" style="width:80px;height:100px;object-fit:cover;border:1px solid #ddd;display:none"></div></div>
+<button class="btn btn2" onclick="addSantri()">+ Tambah Santri</button></div>
+<div class="card"><div class="row no-print"><input id="cariSantri" placeholder="🔍 Cari nama / NISN / NIK..." oninput="renderSantri()"><select id="filterKelas" onchange="renderSantri()"><option value="">Semua Kelas</option><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<p><b>Total ditampilkan: <span id="jmlTampil">0</span></b></p>
+<div class="wrap-tabel"><div id="listSantri"></div></div>
+<div class="no-print" style="margin-top:10px"><button class="btn btn2" onclick="saveSantriEdit()">💾 Simpan Perubahan</button></div></div></div>
+
+<div id="ustadz" class="page" style="display:none"><h2>Data Ustadz / Ustadzah</h2>
+<div class="card no-print"><b>➕ Tambah Ustadz</b>
+<div class="row"><div><span class="lbl">Nama *</span><input id="uNama"></div><div><span class="lbl">Ustadz / Ustadzah</span><select id="uJK"><option value="L">Ustadz (Laki-laki)</option><option value="P">Ustadzah (Perempuan)</option></select></div><div><span class="lbl">Jabatan / Mengajar Kelas</span><input id="uJabatan"></div></div>
+<div class="row"><div><span class="lbl">NIK</span><input id="uNIK"></div><div><span class="lbl">Tempat Lahir</span><input id="uTempat"></div><div><span class="lbl">📅 Tanggal Lahir</span><input id="uTgl" type="date"></div></div>
+<div class="row"><div><span class="lbl">Alamat Lengkap</span><input id="uAlamat"></div><div><span class="lbl">No HP / WA</span><input id="uHP"></div><div><span class="lbl">📅 TMT</span><input id="uTMT" type="date"></div></div>
+<div class="row"><div><span class="lbl">Nama & Alamat Pondok Pesantren</span><input id="uPondok"></div><div><span class="lbl">Nama Ibu Kandung</span><input id="uIbu"></div></div>
+<button class="btn btn2" onclick="addUstadz()">+ Tambah Ustadz</button></div>
+<div class="card"><p><b>Total Ustadz: <span id="jmlUstadz">0</span></b></p><div class="wrap-tabel"><div id="listUstadz"></div></div><div class="no-print" style="margin-top:10px"><button class="btn btn2" onclick="saveUstadzEdit()">💾 Simpan Perubahan</button></div></div></div>
+
+<div id="absen" class="page" style="display:none"><h2>✅ Absen Santri</h2>
+<div class="card no-print"><div class="row"><div><span class="lbl">Kelas</span><select id="abKelas" onchange="renderAbsen()"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><span class="lbl">Tanggal Absen</span><input id="abTgl" type="date" onchange="renderAbsen()"></div><div><span class="lbl">Cari Santri</span><input id="abCari" placeholder="Ketik nama..." oninput="renderAbsen()"></div></div>
+<div style="margin-top:8px"><button class="btn btn2" onclick="absenSemua('H')">✅ Tandai Semua Hadir</button> <button class="btn" onclick="saveAbsen()">💾 Simpan Absen</button></div>
+<p style="font-size:12px;color:#666">H = Hadir, S = Sakit, I = Izin, A = Alpa (Tanpa Keterangan)</p></div>
+<div class="card"><b>Absen - Kelas <span id="judulAbsen"></span> - <span id="judulAbsenTgl"></span></b><div class="wrap-tabel" style="margin-top:10px"><div id="listAbsen"></div></div><div style="margin-top:10px"><button class="btn btn2" onclick="saveAbsen()">💾 Simpan Absen</button></div></div>
+<div class="card"><b>📊 Rekap Absen Bulan Iki</b><div id="rekapAbsen" style="margin-top:10px"></div></div></div>
+
+<div id="tagihan" class="page" style="display:none"><h2>💰 Tagihan Pembayaran Santri</h2>
+<div class="bigstat"><div class="box"><b id="statTagihanTotal">Rp 0</b><small>TOTAL TAGIHAN</small></div><div class="box"><b id="statTagihanLunas">Rp 0</b><small>SUDAH DIBAYAR (LUNAS)</small></div><div class="box"><b id="statTagihanBelum">Rp 0</b><small>BELUM DIBAYAR (TUNGGAKAN)</small></div></div>
+<div class="card no-print"><b>➕ Buat Tagihan Baru</b>
+<div class="row"><div><span class="lbl">Pilih Santri *</span><select id="tSantri"></select></div><div><span class="lbl">Jenis Tagihan</span><select id="tJenis"><option>SPP Bulanan</option><option>Iuran Ujian / Rapor</option><option>Buku / Kitab</option><option>Seragam</option><option>Kegiatan / Haflah</option><option>Lainnya</option></select></div><div><span class="lbl">Bulan / Keterangan</span><input id="tBulan" placeholder="Contoh: November 2026"></div></div>
+<div class="row"><div><span class="lbl">Nominal (Rp) *</span><input id="tNominal" type="number" placeholder="Contoh: 20000"></div><div><span class="lbl">Jatuh Tempo</span><input id="tTempo" type="date"></div><div><span class="lbl">Status</span><select id="tStatus"><option value="Belum">Belum Dibayar</option><option value="Lunas">Sudah Lunas</option></select></div></div>
+<button class="btn btn2" onclick="addTagihan()">+ Buat Tagihan</button> <button class="btn btnB" onclick="tagihanSemuaKelas()">+ Buat Tagihan Untuk 1 Kelas Sekaligus</button></div>
+<div class="card"><div class="row no-print"><input id="cariTagihan" placeholder="🔍 Cari nama santri / jenis..." oninput="renderTagihan()"><select id="filterTagihanKelas" onchange="renderTagihan()"><option value="">Semua Kelas</option><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><select id="filterTagihanStatus" onchange="renderTagihan()"><option value="">Semua Status</option><option>Belum</option><option>Lunas</option></select></div>
+<div class="wrap-tabel" style="margin-top:10px"><div id="listTagihan"></div></div></div></div>
+
+<div id="nilai" class="page" style="display:none"><h2>📝 Input Nilai</h2>
+<div class="card no-print"><div class="row"><div><span class="lbl">Kelas</span><select id="nKelas" onchange="refreshMapelDropdown();renderNilai()"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><span class="lbl">Mata Pelajaran</span><select id="nMapel" onchange="renderNilai()"></select></div><div><span class="lbl">Semester</span><select id="nSemester" onchange="renderNilai()"><option>Ganjil</option><option>Genap</option></select></div><div><span class="lbl">Tahun Ajaran</span><select id="nTahun" onchange="renderNilai()"><option>2026/2027</option><option>2025/2026</option><option>2027/2028</option></select></div></div></div>
+<div class="card"><p><b id="judulNilai"></b> | <span id="jmlNilai">0</span> santri</p><div class="wrap-tabel"><div id="listNilai"></div></div><div class="no-print" style="margin-top:10px"><button class="btn btn2" onclick="saveNilai()">💾 Simpan Nilai</button></div></div></div>
+
+<div id="rekap" class="page" style="display:none"><h2>📊 Rekap Nilai Per Kelas</h2>
+<div class="card no-print hint">✏️ Klik jeneng mapel neng header tabel langsung iso diketik!</div>
+<div class="card no-print"><div class="row"><div><span class="lbl">Kelas</span><select id="rKelas" onchange="renderRekap()"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><span class="lbl">Semester</span><select id="rSemester" onchange="renderRekap()"><option>Ganjil</option><option>Genap</option></select></div><div><span class="lbl">Tahun Ajaran</span><select id="rTahun" onchange="renderRekap()"><option>2026/2027</option><option>2025/2026</option><option>2027/2028</option></select></div><div><span class="lbl">Cari Santri</span><input id="rCari" placeholder="Ketik nama..." oninput="renderRekap()"></div></div></div>
+<div class="card"><p><b id="judulRekap"></b> | <span id="jmlRekap">0</span> santri</p><div class="wrap-tabel"><div id="listRekap"></div></div><div class="no-print" style="margin-top:10px"><button class="btn btn2" onclick="saveMapelFromRekap()">💾 Simpan Nama Mapel</button> <button class="btn" onclick="addMapelKelas(rKelas.value)">+ Tambah Kolom Mapel</button> <button class="btn btnR" onclick="delLastMapelKelas(rKelas.value)">🗑️ Hapus Kolom Terakhir</button></div></div></div>
+
+<div id="mapel" class="page" style="display:none"><h2>📚 Kelola Mapel Per Kelas</h2>
+<div class="card no-print"><span class="lbl">Pilih Kelas</span><select id="mKelas" onchange="renderMapel()"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="card"><b>Daftar Mapel - Kelas <span id="judulMapelKelas"></span>:</b><div id="listMapel" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><div><span class="lbl">Tambah Mapel Baru</span><input id="newMapel"></div><div style="flex:0 0 180px;display:flex;align-items:flex-end"><button class="btn btn2" onclick="addMapelKelas(mKelas.value)">+ Tambah Mapel</button></div></div><div style="margin-top:10px"><button class="btn btn2" onclick="saveMapelList()">💾 Simpan Mapel</button></div></div></div>
+
+<div id="jadwal" class="page" style="display:none"><h2>📅 Jadwal Pelajaran</h2>
+<div class="card no-print hint">✏️ Klik tabel e langsung iso diketik. Jadwal: <b>Sabtu - Kamis, Jumat LIBUR</b>.</div>
+<div class="card no-print"><div class="row"><div><span class="lbl">Pilih Kelas</span><select id="jKelas" onchange="renderJadwal();renderJadwalHariIni()"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><span class="lbl">Pilih Hari</span><select id="jHari"><option>Sabtu</option><option>Ahad</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option></select></div><div style="flex:0 0 200px;display:flex;align-items:flex-end"><button class="btn btn2" onclick="addJadwalRow()">+ Tambah Jam</button></div></div></div>
+<div class="card"><b>Jadwal - Kelas <span id="judulJadwalKelas"></span> - Sabtu s/d Kamis (Jumat Libur)</b><div id="listJadwal" style="margin-top:12px"></div><div style="margin-top:12px"><button class="btn btn2" onclick="saveJadwal()">💾 Simpan Jadwal</button></div></div></div>
+
+<div id="dokumen" class="page" style="display:none"><h2>📄 Dokumen & Soal Ujian</h2>
+<div class="card no-print hint">📎 Upload file <b>PDF</b> (soal ujian / surat). File max 2 MB. Nek file luwih gede, kompres dulu neng ilovepdf.com / smallpdf.com. File kesimpen neng browser iki.</div>
+<div class="card no-print"><b>➕ Upload Dokumen Baru</b>
+<div class="row"><div><span class="lbl">Jenis Dokumen *</span><select id="dJenis" onchange="toggleDokKelas()"><option value="Soal Ujian">📝 Soal Ujian / Ulangan</option><option value="Surat">✉️ Surat (SK / Edaran / Izin)</option></select></div><div><span class="lbl">Kelas (khusus Soal)</span><select id="dKelas"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Semua Kelas</option></select></div><div><span class="lbl">Mata Pelajaran / Jenis Surat</span><input id="dMapel" placeholder="Contoh: Fiqih / SK Kepala Madin"></div></div>
+<div class="row"><div><span class="lbl">Judul Dokumen *</span><input id="dJudul" placeholder="Contoh: Soal UTS Ganjil Kelas 5 - Fiqih"></div><div><span class="lbl">Tanggal</span><input id="dTgl" type="date"></div></div>
+<div class="row"><div><span class="lbl">Pilih File PDF *</span><input id="dFile" type="file" accept=".pdf,application/pdf,image/*"><small id="dFileInfo" style="color:#666"></small></div><div><span class="lbl">Keterangan</span><textarea id="dKet" rows="2" placeholder="Contoh: Soal untuk UTS, 20 soal pilihan ganda..."></textarea></div></div>
+<button class="btn btn2" onclick="addDokumen()">+ Simpan Dokumen</button></div>
+<div class="card"><div class="row no-print"><input id="cariDokumen" placeholder="🔍 Cari judul / mapel..." oninput="renderDokumen()"><select id="filterDokJenis" onchange="renderDokumen()"><option value="">Semua Jenis</option><option>Soal Ujian</option><option>Surat</option></select><select id="filterDokKelas" onchange="renderDokumen()"><option value="">Semua Kelas</option><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Semua Kelas</option></select></div>
+<p><b>Total Dokumen: <span id="jmlDokumen">0</span></b></p><div id="listDokumen"></div></div></div>
+
+<div id="album" class="page" style="display:none"><h2>📸 Album Foto Kegiatan</h2>
+<div class="card no-print"><b>➕ Tambah Foto Baru</b>
+<div class="row"><div><span class="lbl">Pilih Foto</span><input id="aFoto" type="file" accept="image/*"><img id="previewAlbum" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;display:none;margin-top:6px"></div><div><span class="lbl">Judul Foto *</span><input id="aJudul" placeholder="Contoh: Haflah Akhirussanah 2026"><span class="lbl">Tanggal Kegiatan</span><input id="aTanggal" type="date"><span class="lbl">Keterangan</span><textarea id="aKet" rows="2" placeholder="Contoh: Foto bareng santri kelas 5..."></textarea></div></div>
+<button class="btn btn2" onclick="addAlbum()">+ Simpan ke Album</button></div>
+<div class="card"><div class="row"><input id="cariAlbum" placeholder="🔍 Cari judul album..." oninput="renderAlbum()"><select id="filterAlbumTahun" onchange="renderAlbum()"><option value="">Semua Tahun</option></select></div><p><b>Total Foto: <span id="jmlAlbum">0</span></b></p><div id="listAlbum" class="album-grid"></div></div></div>
+
+<div id="backup" class="page" style="display:none"><h2>💾 Backup Data</h2>
+<div class="card hint">⚠️ <b>PENTING!</b> Data aplikasi kesimpen neng browser iki tok. Nek HP ganti / browser ke-reset, data ilang. Rutin Download Backup seminggu sekali!</div>
+<div class="card"><b>⬇️ Download Backup (Simpan ke HP / Laptop)</b><p style="color:#666">File backup isine: Santri, Ustadz, Nilai, Absen, Tagihan, Dokumen, Pengumuman, Jadwal, Album, Visi Misi, Profil.</p><button class="btn btn2" onclick="downloadBackup()">⬇️ Download Backup Sekarang</button><p id="backupInfo" style="font-size:12px;color:#666;margin-top:8px"></p></div>
+<div class="card"><b>⬆️ Upload / Kembalikan Backup</b><p style="color:#666">Pilih file backup (.json) sing tau didownload. Data lawas bakal keganti data soko file backup.</p><input id="backupFile" type="file" accept=".json,application/json"><button class="btn btnB" onclick="uploadBackup()" style="margin-top:8px">⬆️ Kembalikan Data Soko Backup</button></div>
+<div class="card"><b>🗑️ Hapus Semua Data</b><p style="color:#dc3545">Ati-ati! Iki bakal mbusak kabeh data neng aplikasi. Download Backup dulu sebelum hapus!</p><button class="btn btnR" onclick="hapusSemuaData()">🗑️ Hapus Semua Data</button></div></div>
+
+<div id="cetak" class="page" style="display:none"><h2>🖨️ Cetak Rapor</h2>
+<div class="card no-print hint">⚠️ Pas Print: Paper <b>A4</b>, Margins <b>None</b>, centang <b>Background graphics</b>.</div>
+<div class="card no-print"><div class="row"><div><span class="lbl">Kelas</span><select id="cKelas" onchange="refreshCetakSantri();renderCetak()"><option>Sifir A</option><option>Sifir B</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><span class="lbl">Santri</span><select id="cSantri" onchange="renderCetak()"></select></div><div><span class="lbl">Semester</span><select id="cSemester" onchange="renderCetak()"><option>Ganjil</option><option>Genap</option></select></div><div><span class="lbl">Tahun Ajaran</span><select id="cTahun" onchange="renderCetak()"><option>2026/2027</option><option>2025/2026</option><option>2027/2028</option></select></div></div>
+<div class="row"><div><span class="lbl">Wali Kelas</span><input id="cWali"></div><div><span class="lbl">Kepala Madrasah</span><input id="cKepala" value="MUHTADIN ASROR"></div><div><span class="lbl">Tanggal Rapor</span><input id="cTanggal" type="date"></div></div>
+<div class="row"><div><span class="lbl">Sakit</span><input id="cSakit" type="number" value="0"></div><div><span class="lbl">Izin</span><input id="cIzin" type="number" value="0"></div><div><span class="lbl">Tanpa Keterangan</span><input id="cAlpa" type="number" value="0"></div><div><span class="lbl">Catatan Wali Kelas</span><input id="cCatatan"></div></div>
+<div class="row"><div><span class="lbl">Kecerahan Watermark</span><input id="cWatermark" type="number" step="0.01" min="0" max="0.3" value="0.08" oninput="updateWatermark()"></div></div>
+<div style="margin-top:10px"><button class="btn btn2" onclick="renderCetak()">👁️ Lihat Rapor</button> <button class="btn" onclick="cetakSemua()">🖨️ Cetak Semua Santri Kelas Iki</button> <button class="btn" onclick="window.print()">🖨️ Print / PDF</button></div></div>
+<div id="areaCetak"></div></div>
+</div>
+<script>
+let KELAS=['Sifir A','Sifir B','1','2','3','4','5','6'];
+let HARI=['Sabtu','Ahad','Senin','Selasa','Rabu','Kamis'];
+let MAPEL_DEFAULT=["Al-Qur'an","Hadits","Fiqih","Aqidah Akhlak","Bahasa Arab","Sejarah Islam (SKI)","Praktek Ibadah","BTQ"];
+function loadKey(newK,oldKs,def){let v=JSON.parse(localStorage.getItem(newK)||'null');if(v!=null)return v;for(let k of oldKs){let o=JSON.parse(localStorage.getItem(k)||'null');if(o!=null&&(Array.isArray(o)?o.length:Object.keys(o).length)){localStorage.setItem(newK,JSON.stringify(o));return o;}}return def;}
+let mapelPerKelas=loadKey('mapelPerKelas_v31',['mapelPerKelas_v30','mapelPerKelas_v29'],null);
+if(!mapelPerKelas){mapelPerKelas={};KELAS.forEach(k=>mapelPerKelas[k]=[...MAPEL_DEFAULT]);}
+function getMapel(kelas){return mapelPerKelas[kelas]||[...MAPEL_DEFAULT];}
+function saveMapelStore(){localStorage.setItem('mapelPerKelas_v31',JSON.stringify(mapelPerKelas));}
+let santri=loadKey('santri_v31',['santri_v30','santri_v29'],[]);
+let ustadz=loadKey('ustadz_v31',['ustadz_v30','ustadz_v29'],[]);
+let nilai=loadKey('nilai_v31',['nilai_v30','nilai_v29'],{});
+let album=loadKey('album_v31',['album_v30','album_v29'],[]);
+let jadwal=loadKey('jadwal_v31',['jadwal_v30','jadwal_v29'],null);
+if(!jadwal){jadwal={};KELAS.forEach(k=>{jadwal[k]={};HARI.forEach(h=>jadwal[k][h]=[]);});}
+let pengumuman=loadKey('pengumuman_v31',['pengumuman_v30'],[]);
+let dokumen=loadKey('dokumen_v31',['dokumen_v30'],[]);
+let absen=loadKey('absen_v31',['absen_v30'],{});
+let tagihan=loadKey('tagihan_v31',['tagihan_v30'],[]);
+async function loadFromDataJson(){
+  try{
+    let r = await fetch('data.json?v='+Date.now());
+    if(!r.ok) return;
+    let d = await r.json();
+    let s = d.santri || [];
+    let u = d.ustadz || [];
+    if(s.length>0){
+      santri = s;
+      if(u.length>0) ustadz = u;
+      if(d.nilai) nilai = d.nilai;
+      if(d.pengumuman) pengumuman = d.pengumuman;
+      if(d.jadwal) jadwal = d.jadwal;
+      saveAll31();
+      if(typeof updateStats==='function') updateStats();
+      if(typeof renderSantri==='function') renderSantri();
+if(typeof renderUstadz==='function') renderUstadz();
+    }
+  }catch(e){}
+}
+loadFromDataJson();
+function saveAll31(){localStorage.setItem('santri_v31',JSON.stringify(santri));localStorage.setItem('ustadz_v31',JSON.stringify(ustadz));localStorage.setItem('nilai_v31',JSON.stringify(nilai));localStorage.setItem('album_v31',JSON.stringify(album));localStorage.setItem('jadwal_v31',JSON.stringify(jadwal));localStorage.setItem('pengumuman_v31',JSON.stringify(pengumuman));localStorage.setItem('dokumen_v31',JSON.stringify(dokumen));localStorage.setItem('absen_v31',JSON.stringify(absen));localStorage.setItem('tagihan_v31',JSON.stringify(tagihan));localStorage.setItem('mapelPerKelas_v31',JSON.stringify(mapelPerKelas));}
+// === PENGUMUMAN ===
+function addPengumuman(){if(!pJudul.value.trim())return alert('Isi judul dulu!');pengumuman.unshift({judul:pJudul.value.trim(),tgl:pTgl.value||new Date().toISOString().slice(0,10),isi:pIsi.value.trim(),penting:pPenting.value});saveAll31();pJudul.value='';pIsi.value='';renderPengumuman();renderPengumumanHome();alert('✅ Pengumuman ditampilkan!');}
+function delPengumuman(i){if(confirm('Hapus pengumuman iki?')){pengumuman.splice(i,1);saveAll31();renderPengumuman();renderPengumumanHome();}}
+function renderPengumuman(){jmlPengumuman.innerText=pengumuman.length;if(!pengumuman.length){listPengumuman.innerHTML='<p style="color:#999">Belum ada pengumuman.</p>';return;}listPengumuman.innerHTML=pengumuman.map((p,i)=>`<div class="pengumuman-item ${p.penting=='1'?'penting':''}"><b>${p.penting=='1'?'⚠️ ':''}${p.judul}</b> <small>📅 ${p.tgl}</small><p style="margin:6px 0">${p.isi||''}</p><button class="btn btnR btnK" onclick="delPengumuman(${i})">Hapus</button></div>`).join('');}
+function renderPengumumanHome(){if(!pengumuman.length){pengumumanHome.innerHTML='<p style="color:#999">Belum ada pengumuman.</p>';return;}pengumumanHome.innerHTML=pengumuman.slice(0,3).map(p=>`<div class="pengumuman-item ${p.penting=='1'?'penting':''}" style="padding:10px"><b>${p.penting=='1'?'⚠️ ':''}${p.judul}</b> <small>${p.tgl}</small><br><small>${p.isi||''}</small></div>`).join('');}
+// === DOKUMEN ===
+let dokTemp='',dokTempName='',dokTempType='';
+function toggleDokKelas(){dKelas.disabled=(dJenis.value=='Surat');}
+document.addEventListener('change',e=>{
+if(e.target.id=='dFile'){let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){dFileInfo.innerText='⚠️ File kegeden! Max 2 MB. File: '+(f.size/1024/1024).toFixed(1)+' MB';dokTemp='';return;}let r=new FileReader();r.onload=ev=>{dokTemp=ev.target.result;dokTempName=f.name;dokTempType=f.type;};r.readAsDataURL(f);dFileInfo.innerText='✅ File dipilih: '+f.name+' ('+(f.size/1024).toFixed(0)+' KB)';}
+if(e.target.id=='aFoto'){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{albumTemp=ev.target.result;let p=document.getElementById('previewAlbum');p.src=albumTemp;p.style.display='block';};r.readAsDataURL(f);}
+});
+function addDokumen(){if(!dJudul.value.trim())return alert('Isi judul dulu!');if(!dokTemp)return alert('Pilih file PDF dulu!');dokumen.unshift({jenis:dJenis.value,kelas:dJenis.value=='Surat'?'-':dKelas.value,mapel:dMapel.value.trim(),judul:dJudul.value.trim(),tgl:dTgl.value||new Date().toISOString().slice(0,10),ket:dKet.value.trim(),file:dokTemp,fileName:dokTempName,fileType:dokTempType});try{saveAll31();}catch(e){dokumen.shift();return alert('⚠️ Memori penuh! Hapus dokumen / album lawas dulu, atau file e dikecilikke.');}dokTemp='';dJudul.value='';dMapel.value='';dKet.value='';document.getElementById('dFile').value='';dFileInfo.innerText='';renderDokumen();alert('✅ Dokumen tersimpan!');}
+function delDokumen(i){if(confirm('Hapus dokumen iki?')){dokumen.splice(i,1);saveAll31();renderDokumen();}}
+function downloadDokumen(i){let d=dokumen[i];let a=document.createElement('a');a.href=d.file;a.download=d.fileName||(d.judul+'.pdf');a.click();}
+function renderDokumen(){let cari=(cariDokumen.value||'').toLowerCase();let fj=filterDokJenis.value,fk=filterDokKelas.value;let list=dokumen.map((d,i)=>({d,i})).filter(x=>{if(fj&&x.d.jenis!=fj)return false;if(fk&&x.d.kelas!=fk)return false;if(cari&&!(x.d.judul.toLowerCase().includes(cari)||(x.d.mapel||'').toLowerCase().includes(cari)))return false;return true;});jmlDokumen.innerText=list.length;if(!list.length){listDokumen.innerHTML='<p style="color:#999">Belum ada dokumen.</p>';return;}listDokumen.innerHTML=list.map(x=>`<div class="dok-item"><div class="dok-icon">${x.d.jenis=='Surat'?'✉️':'📝'}</div><div style="flex:1"><b>${x.d.judul}</b><br><small>📂 ${x.d.jenis} | Kelas: ${x.d.kelas} | ${x.d.mapel||''} | 📅 ${x.d.tgl}</small><br><small>${x.d.ket||''}</small><br><small>📎 ${x.d.fileName||''}</small><br><div style="margin-top:6px"><button class="btn btn2 btnK" onclick="downloadDokumen(${x.i})">⬇️ Download / Buka PDF</button> <button class="btn btnR btnK" onclick="delDokumen(${x.i})">Hapus</button></div></div></div>`).join('');}
+// === ABSEN ===
+function kunciAbsen(kelas,tgl){return kelas+'|'+tgl;}
+function renderAbsen(){let kelas=abKelas.value,tgl=abTgl.value||new Date().toISOString().slice(0,10);if(!abTgl.value)abTgl.value=tgl;judulAbsen.innerText=kelas;judulAbsenTgl.innerText=tgl;let cari=(abCari.value||'').toLowerCase();let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);if(cari)list=list.filter(x=>x.s.nama.toLowerCase().includes(cari));let key=kunciAbsen(kelas,tgl);let data=absen[key]||{};if(!list.length){listAbsen.innerHTML='<p style="color:#999">Belum ada santri di kelas iki.</p>';renderRekapAbsen();return;}let h='<table class="tabel-data"><tr><th>No</th><th>Nama</th><th>L/P</th><th>Status</th><th>Keterangan</th></tr>';list.forEach((x,no)=>{let st=data[x.i]||{status:'H',ket:''};h+=`<tr><td>${no+1}</td><td><b>${x.s.nama}</b></td><td style="text-align:center">${x.s.jk}</td><td><select data-i="${x.i}" data-k="status" style="font-weight:bold"><option value="H" ${st.status=='H'?'selected':''}>✅ Hadir</option><option value="S" ${st.status=='S'?'selected':''}>🤒 Sakit</option><option value="I" ${st.status=='I'?'selected':''}>📝 Izin</option><option value="A" ${st.status=='A'?'selected':''}>❌ Alpa</option></select></td><td><input data-i="${x.i}" data-k="ket" value="${st.ket||''}" placeholder="Keterangan..."></td></tr>`});h+='</table>';listAbsen.innerHTML=h;renderRekapAbsen();}
+function saveAbsen(){let key=kunciAbsen(abKelas.value,abTgl.value);if(!absen[key])absen[key]={};document.querySelectorAll('#listAbsen select, #listAbsen input').forEach(el=>{let i=el.dataset.i;if(!absen[key][i])absen[key][i]={status:'H',ket:''};absen[key][i][el.dataset.k]=el.value;});saveAll31();renderRekapAbsen();alert('✅ Absen tersimpan!');}
+function absenSemua(st){document.querySelectorAll('#listAbsen select').forEach(s=>s.value=st);}
+function renderRekapAbsen(){let kelas=abKelas.value;let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);let h='<table class="tabel-data"><tr><th>Nama</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th><th>Total Hari</th></tr>';list.forEach(x=>{let H=0,S=0,I=0,A=0,T=0;Object.keys(absen).forEach(k=>{if(k.startsWith(kelas+'|')&&absen[k][x.i]){T++;let st=absen[k][x.i].status;if(st=='H')H++;if(st=='S')S++;if(st=='I')I++;if(st=='A')A++;}});h+=`<tr><td><b>${x.s.nama}</b></td><td style="text-align:center">${H}</td><td style="text-align:center">${S}</td><td style="text-align:center">${I}</td><td style="text-align:center">${A}</td><td style="text-align:center"><b>${T}</b></td></tr>`});h+='</table>';rekapAbsen.innerHTML=h;}
+// === TAGIHAN ===
+function formatRp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+function refreshTagihanSantri(){tSantri.innerHTML=santri.map((s,i)=>`<option value="${i}">${s.nama} - Kelas ${s.kelas}</option>`).join('');}
+function addTagihan(){if(tSantri.value===''||!tNominal.value)return alert('Pilih santri + isi nominal!');let idx=+tSantri.value;let s=santri[idx];tagihan.unshift({santriIdx:idx,nama:s.nama,kelas:s.kelas,jenis:tJenis.value,bulan:tBulan.value, nominal:+tNominal.value,tempo:tTempo.value,status:tStatus.value,tglBayar:tStatus.value=='Lunas'?new Date().toISOString().slice(0,10):''});saveAll31();tNominal.value='';tBulan.value='';renderTagihan();updateTagihanStats();alert('✅ Tagihan dibuat!');}
+function tagihanSemuaKelas(){let kelas=prompt('Buat tagihan untuk kelas apa? (Sifir A / Sifir B / 1 / 2 / 3 / 4 / 5 / 6)','5');if(!kelas||!KELAS.includes(kelas))return alert('Kelas tidak valid!');let nominal=+prompt('Nominal per santri (Rp)?','20000');if(!nominal)return;let jenis=prompt('Jenis tagihan?','SPP Bulanan');let bulan=prompt('Bulan / Keterangan?','November 2026');let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);list.forEach(x=>{tagihan.unshift({santriIdx:x.i,nama:x.s.nama,kelas:x.s.kelas,jenis:jenis,bulan:bulan,nominal:nominal,tempo:'',status:'Belum',tglBayar:''});});saveAll31();renderTagihan();updateTagihanStats();alert('✅ '+list.length+' tagihan dibuat untuk Kelas '+kelas+'!');}
+function toggleTagihan(i){let t=tagihan[i];t.status=t.status=='Lunas'?'Belum':'Lunas';t.tglBayar=t.status=='Lunas'?new Date().toISOString().slice(0,10):'';saveAll31();renderTagihan();updateTagihanStats();}
+function delTagihan(i){if(confirm('Hapus tagihan iki?')){tagihan.splice(i,1);saveAll31();renderTagihan();updateTagihanStats();}}
+function updateTagihanStats(){let total=tagihan.reduce((a,t)=>a+(+t.nominal||0),0);let lunas=tagihan.filter(t=>t.status=='Lunas').reduce((a,t)=>a+(+t.nominal||0),0);let belum=total-lunas;statTagihanTotal.innerText=formatRp(total);statTagihanLunas.innerText=formatRp(lunas);statTagihanBelum.innerText=formatRp(belum);totalTagihanHome.innerText=formatRp(belum);}
+function renderTagihan(){let cari=(cariTagihan.value||'').toLowerCase();let fk=filterTagihanKelas.value,fs=filterTagihanStatus.value;let list=tagihan.map((t,i)=>({t,i})).filter(x=>{if(fk&&x.t.kelas!=fk)return false;if(fs&&x.t.status!=fs)return false;if(cari&&!((x.t.nama||'').toLowerCase().includes(cari)||(x.t.jenis||'').toLowerCase().includes(cari)))return false;return true;});if(!list.length){listTagihan.innerHTML='<p style="color:#999">Belum ada tagihan.</p>';return;}let h='<table class="tabel-data"><tr><th>No</th><th>Nama Santri</th><th>Kelas</th><th>Jenis</th><th>Bulan / Ket</th><th>Nominal</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th></tr>';list.forEach((x,no)=>{h+=`<tr><td>${no+1}</td><td><b>${x.t.nama}</b></td><td style="text-align:center">${x.t.kelas}</td><td>${x.t.jenis}</td><td>${x.t.bulan||''}</td><td style="text-align:right;font-weight:bold">${formatRp(x.t.nominal)}</td><td>${x.t.tempo||'-'}</td><td style="text-align:center"><span class="badge ${x.t.status=='Lunas'?'bLunas':'bBelum'}">${x.t.status=='Lunas'?'✅ Lunas':'⏳ Belum'}</span><br><small>${x.t.tglBayar||''}</small></td><td><button class="btn ${x.t.status=='Lunas'?'btnY':'btn2'} btnK" onclick="toggleTagihan(${x.i})">${x.t.status=='Lunas'?'↩️ Batalkan Lunas':'✅ Tandai Lunas'}</button> <button class="btn btnR btnK" onclick="delTagihan(${x.i})">Hapus</button></td></tr>`});h+='</table>';listTagihan.innerHTML=h;updateTagihanStats();}
+// === BACKUP ===
+function downloadBackup(){let data={version:'rapor31',exportedAt:new Date().toISOString(),santri,ustadz,nilai,album,jadwal,pengumuman,dokumen,absen,tagihan,mapelPerKelas,visiMisi,profilHtml:localStorage.getItem('profil_html_v31')||localStorage.getItem('profil_html_v30')||''};let blob=new Blob([JSON.stringify(data)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-madin-raudlotul-'+new Date().toISOString().slice(0,10)+'.json';a.click();backupInfo.innerText='✅ Backup didownload: '+a.download+' | Total Santri: '+santri.length+' | Dokumen: '+dokumen.length;}
+function uploadBackup(){let f=document.getElementById('backupFile').files[0];if(!f)return alert('Pilih file backup dulu!');let r=new FileReader();r.onload=ev=>{try{let d=JSON.parse(ev.target.result);if(!confirm('Kembalikan data soko backup tanggal '+(d.exportedAt||'-')+'? Data saiki bakal keganti!'))return;santri=d.santri||[];ustadz=d.ustadz||[];nilai=d.nilai||{};album=d.album||[];jadwal=d.jadwal||jadwal;pengumuman=d.pengumuman||[];dokumen=d.dokumen||[];absen=d.absen||{};tagihan=d.tagihan||[];mapelPerKelas=d.mapelPerKelas||mapelPerKelas;if(d.visiMisi)visiMisi=d.visiMisi;if(d.profilHtml){localStorage.setItem('profil_html_v31',d.profilHtml);document.getElementById('profilArea').innerHTML=d.profilHtml;}saveAll31();location.reload();}catch(e){alert('❌ File backup tidak valid!');}};r.readAsText(f);}
+function hapusSemuaData(){if(!confirm('TENAN arep hapus KABEH data?'))return;if(prompt('Ketik HAPUS untuk konfirmasi:')!=='HAPUS')return alert('Dibatalkan.');Object.keys(localStorage).forEach(k=>{if(k.includes('_v31')||k.includes('_v30'))localStorage.removeItem(k);});alert('✅ Semua data dihapus. Halaman akan reload.');location.reload();}
+// === VISI MISI ===
+let VISI_DEFAULT={visi:'Terwujudnya Santri yang Beriman, Bertaqwa, Berakhlakul Karimah, Cerdas, dan Berprestasi',misi:['Menyelenggarakan pembelajaran Al-Qur\'an, Hadits, Fiqih, dan Aqidah Akhlak secara aktif dan menyenangkan','Membina santri agar gemar beribadah, jujur, disiplin, dan hormat kepada orang tua dan guru','Mengembangkan potensi santri dalam bidang akademik, tahfidz, dan keterampilan','Menciptakan lingkungan madrasah yang islami, aman, dan nyaman'],tujuan:'1. Membentuk santri yang mampu membaca Al-Qur\'an dengan baik dan benar.\n2. Menanamkan nilai-nilai keislaman dalam kehidupan sehari-hari.\n3. Membina santri agar berakhlak mulia kepada orang tua, guru, dan masyarakat.\n4. Mengembangkan potensi santri dalam bidang akademik dan keterampilan.'};
+let visiMisi=loadKey('visiMisi_v31',['visiMisi_v30'],null)||JSON.parse(JSON.stringify(VISI_DEFAULT));
+function saveVisiMisi(){visiMisi.visi=visiText.innerText.trim();visiMisi.tujuan=tujuanText.innerText.trim();let baru=[];document.querySelectorAll('#listMisi [contenteditable]').forEach(el=>{if(el.innerText.trim())baru.push(el.innerText.trim());});visiMisi.misi=baru;localStorage.setItem('visiMisi_v31',JSON.stringify(visiMisi));renderVisiMisi();renderVisiHome();alert('✅ Visi Misi tersimpan!');}
+function renderVisiMisi(){visiText.innerText=visiMisi.visi;tujuanText.innerText=visiMisi.tujuan;listMisi.innerHTML=visiMisi.misi.map((m,i)=>`<div class="misi-item"><b>${i+1}</b><span contenteditable="true" style="flex:1">${m}</span><button class="btn btnR btnK" onclick="delMisi(${i})">Hapus</button></div>`).join('');}
+function addMisi(){if(!newMisi.value.trim())return alert('Tulis misi dulu!');visiMisi.misi.push(newMisi.value.trim());newMisi.value='';localStorage.setItem('visiMisi_v31',JSON.stringify(visiMisi));renderVisiMisi();renderVisiHome();}
+function delMisi(i){if(confirm('Hapus misi iki?')){visiMisi.misi.splice(i,1);localStorage.setItem('visiMisi_v31',JSON.stringify(visiMisi));renderVisiMisi();renderVisiHome();}}
+function resetVisiMisi(){if(confirm('Balik ke contoh awal?')){visiMisi=JSON.parse(JSON.stringify(VISI_DEFAULT));localStorage.setItem('visiMisi_v31',JSON.stringify(visiMisi));renderVisiMisi();renderVisiHome();}}
+function renderVisiHome(){visiHome.innerHTML=`<div class="visi-box" style="padding:16px"><h3>✨ VISI</h3><p>${visiMisi.visi}</p></div><div style="margin-top:10px"><b>📌 MISI:</b><ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">${visiMisi.misi.map(m=>`<li>${m}</li>`).join('')}</ul></div><button class="btn" style="margin-top:10px" onclick="show('visimisi',document.querySelectorAll('.sidebar button')[3])">Lihat Visi Misi Lengkap →</button>`;}
+// === JADWAL ===
+function defaultJadwalKelas(){let j={};HARI.forEach(h=>{j[h]=[{jam:'14.00 - 14.45',mapel:'Al-Qur\'an',ustadz:''},{jam:'14.45 - 15.30',mapel:'Fiqih',ustadz:''},{jam:'15.30 - 16.15',mapel:'Bahasa Arab',ustadz:''}];});return j;}
+function getJadwal(kelas){if(!jadwal[kelas])jadwal[kelas]=defaultJadwalKelas();HARI.forEach(h=>{if(!jadwal[kelas][h])jadwal[kelas][h]=[];});return jadwal[kelas];}
+function saveJadwalStore(){localStorage.setItem('jadwal_v31',JSON.stringify(jadwal));}
+function renderJadwal(){let kelas=jKelas.value;judulJadwalKelas.innerText=kelas;let j=getJadwal(kelas);let h='';HARI.forEach(hari=>{h+=`<div class="jadwal-hari"><h4>${hari}</h4><div class="wrap-tabel"><table style="table-layout:auto"><tr><th style="width:160px">Jam</th><th>Mata Pelajaran</th><th>Ustadz / Ustadzah</th><th style="width:80px">Aksi</th></tr>`;(j[hari]||[]).forEach((r,i)=>{h+=`<tr><td><span contenteditable="true" data-hari="${hari}" data-i="${i}" data-k="jam">${r.jam}</span></td><td><span contenteditable="true" data-hari="${hari}" data-i="${i}" data-k="mapel">${r.mapel}</span></td><td><span contenteditable="true" data-hari="${hari}" data-i="${i}" data-k="ustadz">${r.ustadz||''}</span></td><td style="text-align:center"><button class="btn btnR btnK" onclick="delJadwalRow('${hari}',${i})">Hapus</button></td></tr>`});h+=`</table></div></div>`});listJadwal.innerHTML=h;}
+function saveJadwal(){let kelas=jKelas.value;document.querySelectorAll('#listJadwal [contenteditable]').forEach(el=>{let hari=el.dataset.hari,i=+el.dataset.i,k=el.dataset.k;if(!jadwal[kelas][hari][i])jadwal[kelas][hari][i]={};jadwal[kelas][hari][i][k]=el.innerText.trim();});saveJadwalStore();renderJadwal();renderJadwalHariIni();alert('✅ Jadwal tersimpan!');}
+function addJadwalRow(){let kelas=jKelas.value,hari=jHari.value;saveJadwalSilent();getJadwal(kelas)[hari].push({jam:'',mapel:'',ustadz:''});saveJadwalStore();renderJadwal();}
+function saveJadwalSilent(){let kelas=jKelas.value;document.querySelectorAll('#listJadwal [contenteditable]').forEach(el=>{let hari=el.dataset.hari,i=+el.dataset.i,k=el.dataset.k;if(jadwal[kelas]&&jadwal[kelas][hari]&&jadwal[kelas][hari][i])jadwal[kelas][hari][i][k]=el.innerText.trim();});}
+function delJadwalRow(hari,i){if(confirm('Hapus jam iki?')){saveJadwalSilent();getJadwal(jKelas.value)[hari].splice(i,1);saveJadwalStore();renderJadwal();}}
+function renderJadwalHariIni(){let mapHari=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];let hari=mapHari[new Date().getDay()];hariIniLabel.innerText=hari+(hari=='Jumat'?' - LIBUR':'');let kelas=jKelas?jKelas.value:'5';let j=getJadwal(kelas);if(hari=='Jumat'){jadwalHariIni.innerHTML='<p style="color:#666">🕌 Dina Jumat libur ngaji.</p>';return;}let rows=j[hari]||[];if(!rows.length){jadwalHariIni.innerHTML='<p style="color:#999">Belum ada jadwal.</p>';return;}let h='<table style="table-layout:auto"><tr><th>Jam</th><th>Mapel</th><th>Ustadz</th></tr>';rows.forEach(r=>{h+=`<tr><td>${r.jam}</td><td><b>${r.mapel}</b></td><td>${r.ustadz||'-'}</td></tr>`});h+='</table>';jadwalHariIni.innerHTML=h;}
+// === ALBUM ===
+let albumTemp='';
+function addAlbum(){if(!albumTemp)return alert('Pilih foto dulu!');if(!aJudul.value.trim())return alert('Isi judul foto dulu!');album.unshift({judul:aJudul.value.trim(),tgl:aTanggal.value,ket:aKet.value.trim(),foto:albumTemp});try{localStorage.setItem('album_v31',JSON.stringify(album));}catch(e){album.shift();return alert('⚠️ Foto kegeden! Coba foto sing luwih cilik.');}albumTemp='';aJudul.value='';aKet.value='';aTanggal.value='';document.getElementById('aFoto').value='';document.getElementById('previewAlbum').style.display='none';renderAlbum();renderAlbumHome();alert('✅ Foto masuk album!');}
+function delAlbum(i){if(confirm('Hapus foto iki?')){album.splice(i,1);localStorage.setItem('album_v31',JSON.stringify(album));renderAlbum();renderAlbumHome();}}
+function renderAlbum(){let cari=(cariAlbum.value||'').toLowerCase();let thn=filterAlbumTahun.value;let tahunSet=[...new Set(album.map(a=>(a.tgl||'').slice(0,4)).filter(Boolean))].sort().reverse();filterAlbumTahun.innerHTML='<option value="">Semua Tahun</option>'+tahunSet.map(t=>`<option ${thn==t?'selected':''}>${t}</option>`).join('');let list=album.map((a,i)=>({a,i})).filter(x=>{if(cari&&!x.a.judul.toLowerCase().includes(cari))return false;if(thn&&!(x.a.tgl||'').startsWith(thn))return false;return true;});jmlAlbum.innerText=list.length;if(!list.length){listAlbum.innerHTML='<p style="color:#999">Belum ada foto.</p>';return;}listAlbum.innerHTML=list.map(x=>`<div class="album-item"><img src="${x.a.foto}" onclick="window.open(this.src,'_blank')"><div class="cap"><b>${x.a.judul}</b><small>📅 ${x.a.tgl||'-'}</small><br><small>${x.a.ket||''}</small><br><button class="btn btnR btnK" style="margin-top:6px" onclick="delAlbum(${x.i})">🗑️ Hapus</button></div></div>`).join('');}
+function renderAlbumHome(){if(!album.length){albumHome.innerHTML='<p style="color:#999">Belum ada foto album.</p>';return;}let top=album.slice(0,4);albumHome.innerHTML='<div class="album-grid">'+top.map(a=>`<div class="album-item"><img src="${a.foto}" onclick="window.open(this.src,'_blank')"><div class="cap"><b>${a.judul}</b><br><small>📅 ${a.tgl||'-'}</small></div></div>`).join('')+'</div>';}
+let fotoTemp='';
+document.addEventListener('change',e=>{
+if(e.target.id=='fFoto'){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{fotoTemp=ev.target.result;let p=document.getElementById('previewFoto');p.src=fotoTemp;p.style.display='block';};r.readAsDataURL(f);}
+if(e.target.classList&&e.target.classList.contains('fotoInput')){let idx=+e.target.dataset.i;let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{santri[idx].foto=ev.target.result;localStorage.setItem('santri_v31',JSON.stringify(santri));renderSantri();alert('✅ Foto tersimpan!');};r.readAsDataURL(f);}
+});
+function updateWatermark(){let v=parseFloat(cWatermark.value)||0.08;let st=document.getElementById('wmStyle');if(!st){st=document.createElement('style');st.id='wmStyle';document.head.appendChild(st);}st.innerHTML='.rapor::before{opacity:'+v+'!important}';}
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');updateStats();if(id=='nilai'){refreshMapelDropdown();renderNilai();}if(id=='rekap')renderRekap();if(id=='mapel')renderMapel();if(id=='jadwal')renderJadwal();if(id=='album')renderAlbum();if(id=='visimisi')renderVisiMisi();if(id=='pengumuman')renderPengumuman();if(id=='dokumen')renderDokumen();if(id=='absen')renderAbsen();if(id=='tagihan'){refreshTagihanSantri();renderTagihan();}if(id=='cetak'){refreshCetakSantri();renderCetak();}}
+function saveProfil(){localStorage.setItem('profil_html_v31',document.getElementById('profilArea').innerHTML);alert('✅ Profil tersimpan!');}
+let sp=localStorage.getItem('profil_html_v31')||localStorage.getItem('profil_html_v30');if(sp){document.getElementById('profilArea').innerHTML=sp;}
+function updateStats(){document.getElementById('totalSantriHome').innerText=santri.length;document.getElementById('totalUstadzHome').innerText=ustadz.length;let homeStat=KELAS.map(k=>{let j=santri.filter(s=>s.kelas==k).length;return `<span style="display:inline-block;background:#e8f5e9;padding:8px 12px;border-radius:8px;margin:3px"><b>${j}</b> ${k}</span>`}).join('');document.getElementById('statKelasHome').innerHTML=homeStat;KELAS.forEach(k=>{let key=k.replace(' ','');let L=santri.filter(s=>s.kelas==k&&s.jk=='L').length;let P=santri.filter(s=>s.kelas==k&&s.jk=='P').length;let elL=document.getElementById('cL_'+key);let elP=document.getElementById('cP_'+key);let elT=document.getElementById('cT_'+key);if(elL)elL.innerText=L;if(elP)elP.innerText=P;if(elT)elT.innerText=L+P;});updateTagihanStats();}
+function predikat(n){if(n===''||n==null||n===undefined)return '-';n=+n;if(n>=90)return 'A';if(n>=80)return 'B';if(n>=70)return 'C';return 'D';}
+function predClass(n){if(n===''||n==null||n===undefined)return '';n=+n;if(n>=90)return 'predA';if(n>=80)return 'predB';if(n>=70)return 'predC';return 'predD';}
+function kunciNilai(i,mapel,smt,thn){return i+'|'+mapel+'|'+smt+'|'+thn;}
+function renameNilaiMapel(smt,thn,oldName,newName){Object.keys(nilai).forEach(k=>{let parts=k.split('|');if(parts[1]==oldName&&parts[2]==smt&&parts[3]==thn){let nk=parts[0]+'|'+newName+'|'+parts[2]+'|'+parts[3];nilai[nk]=nilai[k];delete nilai[k];}});localStorage.setItem('nilai_v31',JSON.stringify(nilai));}
+function renderMapel(){let kelas=mKelas.value;judulMapelKelas.innerText=kelas;let list=getMapel(kelas);let h='';list.forEach((m,i)=>{h+=`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="width:25px;text-align:center;font-weight:bold">${i+1}.</span><input data-i="${i}" value="${m}"><button class="btn btnR btnK" onclick="delMapelKelas('${kelas}',${i})">Hapus</button></div>`});listMapel.innerHTML=h;}
+function saveMapelList(){let kelas=mKelas.value;let lama=getMapel(kelas);let baru=[];document.querySelectorAll('#listMapel input').forEach(inp=>{baru.push(inp.value.trim()||lama[+inp.dataset.i]);});lama.forEach((old,i)=>{if(baru[i]&&baru[i]!=old){renameNilaiMapel('Ganjil',cTahun.value,old,baru[i]);renameNilaiMapel('Genap',cTahun.value,old,baru[i]);}});mapelPerKelas[kelas]=baru;saveMapelStore();refreshMapelDropdown();renderMapel();renderRekap();alert('✅ Tersimpan!');}
+function addMapelKelas(kelas){let nama=newMapel&&newMapel.value.trim()?newMapel.value.trim():'Mapel Baru';if(newMapel)newMapel.value='';mapelPerKelas[kelas]=getMapel(kelas);mapelPerKelas[kelas].push(nama);saveMapelStore();refreshMapelDropdown();if(document.getElementById('mapel').style.display!='none')renderMapel();renderRekap();}
+function delMapelKelas(kelas,i){if(confirm('Hapus?')){mapelPerKelas[kelas].splice(i,1);saveMapelStore();refreshMapelDropdown();renderMapel();renderRekap();}}
+function delLastMapelKelas(kelas){let list=getMapel(kelas);if(!list.length)return;delMapelKelas(kelas,list.length-1);}
+function saveMapelFromRekap(){let kelas=rKelas.value;let lama=getMapel(kelas);let baru=[];document.querySelectorAll('#listRekap th[data-mapel-i]').forEach(th=>{baru.push(th.innerText.trim()||lama[+th.dataset.mapelI]);});let smt=rSemester.value,thn=rTahun.value;lama.forEach((old,i)=>{if(baru[i]&&baru[i]!=old){renameNilaiMapel(smt,thn,old,baru[i]);renameNilaiMapel('Ganjil',thn,old,baru[i]);renameNilaiMapel('Genap',thn,old,baru[i]);}});mapelPerKelas[kelas]=baru;saveMapelStore();refreshMapelDropdown();renderRekap();alert('✅ Tersimpan!');}
+function refreshMapelDropdown(){let kelas=nKelas.value;let sel=document.getElementById('nMapel');let cur=sel.value;let list=getMapel(kelas);sel.innerHTML=list.map(m=>`<option>${m}</option>`).join('');if(list.includes(cur))sel.value=cur;}
+function addSantri(){if(!fNama.value.trim())return alert('Isi nama dulu!');santri.push({nama:fNama.value.trim().toUpperCase(),kelas:fKelas.value,jk:fJK.value,tempat:fTempat.value,tgl:fTgl.value,nis:fNIS.value,nisn:fNISN.value,nik:fNIK.value,ortu:fOrtu.value,alamat:fAlamat.value,foto:fotoTemp||''});localStorage.setItem('santri_v31',JSON.stringify(santri));fotoTemp='';document.getElementById('previewFoto').style.display='none';['fNama','fTempat','fNIS','fNISN','fNIK','fOrtu','fAlamat'].forEach(id=>document.getElementById(id).value='');document.getElementById('fFoto').value='';renderSantri();updateStats();refreshTagihanSantri();alert('✅ Santri ditambahkan!');}
+function delSantri(idx){if(confirm('Hapus?')){santri.splice(idx,1);localStorage.setItem('santri_v31',JSON.stringify(santri));renderSantri();updateStats();refreshTagihanSantri();}}
+function renderSantri(){let cari=(cariSantri.value||'').toLowerCase();let fk=filterKelas.value;let h='<table class="tabel-data"><tr><th>No</th><th>Foto</th><th>Nama</th><th>Kelas</th><th>L/P</th><th>Tempat Lahir</th><th>Tgl Lahir</th><th>NIS</th><th>NISN</th><th>NIK</th><th>Nama Ortu</th><th>Alamat</th><th class="no-print">Aksi</th></tr>';let no=0;santri.forEach((s,i)=>{if(fk&&s.kelas!=fk)return;if(cari&&!((s.nama||'').toLowerCase().includes(cari)||(s.nisn||'').includes(cari)||(s.nik||'').includes(cari)))return;no++;h+=`<tr><td>${no}</td><td style="text-align:center"><img src="${s.foto||'logo.jpg'}" style="width:50px;height:60px;object-fit:cover;border-radius:6px" onerror="this.src='logo.jpg'"><br><label style="font-size:10px;color:#0f5132;cursor:pointer">📷 Ganti Foto<input type="file" accept="image/*" class="fotoInput" data-i="${i}" style="display:none"></label></td><td><span contenteditable="true" data-i="${i}" data-k="nama">${s.nama}</span></td><td><span contenteditable="true" data-i="${i}" data-k="kelas">${s.kelas}</span></td><td><span contenteditable="true" data-i="${i}" data-k="jk">${s.jk}</span></td><td><span contenteditable="true" data-i="${i}" data-k="tempat">${s.tempat||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="tgl">${s.tgl||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="nis">${s.nis||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="nisn">${s.nisn||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="nik">${s.nik||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="ortu">${s.ortu||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="alamat">${s.alamat||''}</span></td><td class="no-print"><button class="btn btnR btnK" onclick="delSantri(${i})">Hapus</button></td></tr>`});if(no==0)h+='<tr><td colspan="13" style="text-align:center;color:#999">Belum ada santri</td></tr>';h+='</table>';listSantri.innerHTML=h;jmlTampil.innerText=no;}
+function saveSantriEdit(){document.querySelectorAll('#listSantri [contenteditable]').forEach(el=>{santri[+el.dataset.i][el.dataset.k]=el.innerText.trim();});localStorage.setItem('santri_v31',JSON.stringify(santri));renderSantri();updateStats();alert('✅ Tersimpan!');}
+function addUstadz(){if(!uNama.value.trim())return alert('Isi nama dulu!');ustadz.push({nama:uNama.value.trim().toUpperCase(),jk:uJK.value,jabatan:uJabatan.value,nik:uNIK.value,tempat:uTempat.value,tgl:uTgl.value,alamat:uAlamat.value,hp:uHP.value,tmt:uTMT.value,pondok:uPondok.value,ibu:uIbu.value});localStorage.setItem('ustadz_v31',JSON.stringify(ustadz));['uNama','uJabatan','uNIK','uTempat','uAlamat','uHP','uPondok','uIbu'].forEach(id=>document.getElementById(id).value='');renderUstadz();updateStats();alert('✅ Ditambahkan!');}
+function delUstadz(i){if(confirm('Hapus?')){ustadz.splice(i,1);localStorage.setItem('ustadz_v31',JSON.stringify(ustadz));renderUstadz();updateStats();}}
+function renderUstadz(){let h='<table class="tabel-data" style="min-width:1650px"><tr><th>No</th><th>Nama</th><th>L/P</th><th>Jabatan</th><th>NIK</th><th>Tempat Lahir</th><th>Tanggal Lahir</th><th>Alamat Lengkap</th><th>No HP</th><th>TMT</th><th>Pondok Pesantren</th><th>Nama Ibu Kandung</th><th class="no-print">Aksi</th></tr>';ustadz.forEach((u,i)=>{h+=`<tr><td>${i+1}</td><td><span contenteditable="true" data-i="${i}" data-k="nama">${u.nama}</span></td><td><span contenteditable="true" data-i="${i}" data-k="jk">${u.jk}</span></td><td><span contenteditable="true" data-i="${i}" data-k="jabatan">${u.jabatan||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="nik">${u.nik||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="tempat">${u.tempat||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="tgl">${u.tgl||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="alamat">${u.alamat||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="hp">${u.hp||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="tmt">${u.tmt||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="pondok">${u.pondok||''}</span></td><td><span contenteditable="true" data-i="${i}" data-k="ibu">${u.ibu||''}</span></td><td class="no-print"><button class="btn btnR btnK" onclick="delUstadz(${i})">Hapus</button></td></tr>`});if(ustadz.length==0)h+='<tr><td colspan="13" style="text-align:center;color:#999">Belum ada ustadz</td></tr>';h+='</table>';listUstadz.innerHTML=h;jmlUstadz.innerText=ustadz.length;}
+function saveUstadzEdit(){document.querySelectorAll('#listUstadz [contenteditable]').forEach(el=>{ustadz[+el.dataset.i][el.dataset.k]=el.innerText.trim();});localStorage.setItem('ustadz_v31',JSON.stringify(ustadz));renderUstadz();updateStats();alert('✅ Tersimpan!');}
+function renderNilai(){let kelas=nKelas.value,mapel=nMapel.value,smt=nSemester.value,thn=nTahun.value;judulNilai.innerText=`Kelas ${kelas} - ${mapel} - ${smt} ${thn}`;let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);jmlNilai.innerText=list.length;if(list.length==0){listNilai.innerHTML='<p style="text-align:center;color:#999">Belum ada santri.</p>';return;}let h='<table class="tabel-data tabel-nilai"><tr><th>No</th><th>Nama</th><th>L/P</th><th>Nilai (0-100)</th><th>Predikat</th><th>Catatan</th></tr>';list.forEach((x,no)=>{let key=kunciNilai(x.i,mapel,smt,thn);let v=nilai[key]||{angka:'',catatan:''};h+=`<tr><td>${no+1}</td><td><b>${x.s.nama}</b></td><td style="text-align:center">${x.s.jk}</td><td><input type="number" min="0" max="100" data-i="${x.i}" data-k="angka" value="${v.angka}" oninput="updatePred(this)"></td><td class="${predClass(v.angka)}" style="text-align:center;font-weight:bold"><span class="predTxt">${predikat(v.angka)}</span></td><td><input type="text" data-i="${x.i}" data-k="catatan" value="${v.catatan||''}"></td></tr>`});h+='</table>';listNilai.innerHTML=h;}
+function updatePred(el){let pred=el.closest('tr').querySelector('.predTxt');pred.innerText=predikat(el.value);let td=pred.parentElement;td.className=predClass(el.value);td.style.textAlign='center';td.style.fontWeight='bold';}
+function saveNilai(){let mapel=nMapel.value,smt=nSemester.value,thn=nTahun.value;document.querySelectorAll('#listNilai input').forEach(inp=>{let key=kunciNilai(inp.dataset.i,mapel,smt,thn);if(!nilai[key])nilai[key]={};nilai[key][inp.dataset.k]=inp.value;});localStorage.setItem('nilai_v31',JSON.stringify(nilai));alert('✅ Tersimpan!');}
+function renderRekap(){let kelas=rKelas.value,smt=rSemester.value,thn=rTahun.value,cari=(rCari.value||'').toLowerCase();judulRekap.innerText=`Rekap Kelas ${kelas} - ${smt} ${thn}`;let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);if(cari)list=list.filter(x=>x.s.nama.toLowerCase().includes(cari));jmlRekap.innerText=list.length;if(list.length==0){listRekap.innerHTML='<p style="text-align:center;color:#999">Belum ada santri.</p>';return;}let mapelList=getMapel(kelas);let h='<table class="tabel-data tabel-rekap"><tr><th>No</th><th>Nama</th><th>L/P</th>';mapelList.forEach((m,i)=>{h+=`<th contenteditable="true" data-mapel-i="${i}">${m}</th>`});h+='<th>Rata-rata</th><th>Predikat</th></tr>';list.forEach((x,no)=>{let angkaList=[];let cells='';mapelList.forEach(mp=>{let v=nilai[kunciNilai(x.i,mp,smt,thn)]||{};let a=v.angka;if(a!==''&&a!=null&&a!==undefined)angkaList.push(+a);cells+=`<td class="nilai ${predClass(a)}">${a===''||a==null||a===undefined?'-':a}</td>`;});let rata=angkaList.length?(angkaList.reduce((a,b)=>a+b,0)/angkaList.length).toFixed(1):'-';h+=`<tr><td>${no+1}</td><td>${x.s.nama}</td><td>${x.s.jk}</td>${cells}<td style="font-weight:bold;background:#e8f5e9">${rata}</td><td class="${rata=='-'?'':predClass(rata)}" style="font-weight:bold">${rata=='-'?'-':predikat(rata)}</td></tr>`;});h+='</table>';listRekap.innerHTML=h;}
+function refreshCetakSantri(){let kelas=cKelas.value;let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);cSantri.innerHTML=list.map(x=>`<option value="${x.i}">${x.s.nama}</option>`).join('');if(!list.length)cSantri.innerHTML='<option value="">- Belum ada santri -</option>';}
+function formatTgl(d){if(!d)return '-';let p=d.split('-');return p[2]+'-'+p[1]+'-'+p[0];}
+function buildRaporHTML(idx,smt,thn,wali,kepala,tglStr,sakit,izin,alpa,catatan){
+let s=santri[idx];if(!s)return '';let mapelList=getMapel(s.kelas);let rows='';let angkaList=[];
+mapelList.forEach((mp,no)=>{let v=nilai[kunciNilai(idx,mp,smt,thn)]||{};let a=v.angka;let tampil=(a===''||a==null||a===undefined)?'-':a;if(tampil!=='-')angkaList.push(+a);rows+=`<tr><td style="text-align:center">${no+1}</td><td>${mp}</td><td style="text-align:center">${tampil}</td><td style="text-align:center">${predikat(a)}</td><td contenteditable="true">${v.catatan||''}</td></tr>`;});
+let rata=angkaList.length?(angkaList.reduce((a,b)=>a+b,0)/angkaList.length).toFixed(1):'-';
+let keputusan=smt=='Ganjil'?'Naik ke Kelas '+s.kelas+' Semester Genap':'LULUS / NAIK KELAS';
+let foto=s.foto||'logo.jpg';
+let hal1=`<div class="rapor">
+<div style="text-align:center"><img src="logo.jpg" style="width:80px;height:80px;object-fit:cover;border-radius:50%" onerror="this.style.display='none'">
+<h2 style="font-size:20px;margin:8px 0 2px">LAPORAN HASIL BELAJAR SANTRI</h2>
+<div class="arab" contenteditable="true">المدرسة الدينية الأولية روضة المتعلمين</div>
+<h3 style="font-size:17px">MADRASAH DINIYAH RAUDLOTUL MUTA'ALLIMIN</h3>
+<p style="font-size:15px;font-weight:bold;margin:4px">NSMD : 311233250278</p>
+<p style="font-size:13px;margin:2px">Rt. 03 Rw. 01 Desa Banteng, Kec. Tersono, Kab. Batang, Jawa Tengah</p>
+<p style="font-weight:bold;margin:10px 0">FORUM KOMUNIKASI DINIYAH TAKMILIYAH KABUPATEN BATANG</p></div>
+<hr>
+<h4 style="text-align:center;font-size:16px;margin:18px 0 12px">PROFIL SANTRI</h4>
+<table class="ident" style="width:100%">
+<tr><td style="width:220px;padding:9px 8px;font-size:15px"><b>Nama Lengkap</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.nama}</span></td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>NIS (Madin)</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.nis||'-'}</span></td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>NISN</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.nisn||'-'}</span></td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>NIK</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.nik||'-'}</span></td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Tempat, Tanggal Lahir</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.tempat||'-'}, ${formatTgl(s.tgl)}</span></td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Jenis Kelamin</b></td><td style="padding:9px 8px;font-size:15px">: ${s.jk=='L'?'Laki-laki':'Perempuan'}</td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Kelas</b></td><td style="padding:9px 8px;font-size:15px">: ${s.kelas}</td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Semester</b></td><td style="padding:9px 8px;font-size:15px">: ${smt}</td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Tahun Ajaran</b></td><td style="padding:9px 8px;font-size:15px">: ${thn}</td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Nama Orang Tua / Wali</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.ortu||'-'}</span></td></tr>
+<tr><td style="padding:9px 8px;font-size:15px"><b>Alamat</b></td><td style="padding:9px 8px;font-size:15px">: <span contenteditable="true">${s.alamat||'-'}</span></td></tr>
+</table>
+<div style="text-align:center;margin-top:28px">
+<img src="${foto}" style="width:150px;height:200px;object-fit:cover;border:3px solid #0f5132;border-radius:8px" onerror="this.src='logo.jpg'">
+<p style="font-size:18px;font-weight:bold;margin:10px 0 0;text-transform:uppercase;letter-spacing:1px"><span contenteditable="true">${s.nama}</span></p>
+<p style="font-size:12px;color:#666;margin:2px 0">Kelas ${s.kelas} - Semester ${smt} - Tahun Ajaran ${thn}</p>
+</div>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:20px">- Lanjut ke Lembar 2 : Nilai Mata Pelajaran -</p>
+</div>`;
+let hal2=`<div class="rapor">
+<div style="text-align:center"><h3 style="font-size:16px">LAPORAN HASIL BELAJAR SANTRI - Lanjutan</h3><p><b>${s.nama}</b> | Kelas ${s.kelas} | Semester ${smt} | Tahun Ajaran ${thn}</p><hr></div>
+<h4>A. NILAI MATA PELAJARAN</h4>
+<table><tr><th style="width:40px">No</th><th>Mata Pelajaran</th><th style="width:90px">Nilai</th><th style="width:90px">Predikat</th><th>Catatan</th></tr>${rows}<tr><td colspan="2" style="text-align:right"><b>RATA-RATA</b></td><td style="text-align:center"><b>${rata}</b></td><td style="text-align:center"><b>${rata=='-'?'-':predikat(rata)}</b></td><td></td></tr></table>
+<h4>B. KEHADIRAN</h4>
+<table><tr><th>Sakit</th><th>Izin</th><th>Tanpa Keterangan</th></tr><tr><td style="text-align:center"><span contenteditable="true">${sakit}</span> hari</td><td style="text-align:center"><span contenteditable="true">${izin}</span> hari</td><td style="text-align:center"><span contenteditable="true">${alpa}</span> hari</td></tr></table>
+<h4>C. CATATAN WALI KELAS</h4><p contenteditable="true" style="border:1px solid #ddd;padding:10px;min-height:60px">${catatan||'Terus semangat belajar dan tingkatkan akhlak.'}</p>
+<p><b>Keputusan:</b> <span contenteditable="true">${keputusan}</span></p>
+<div style="height:20px"></div>
+<div class="ttd"><div><p>Banteng, <span contenteditable="true">${tglStr||formatTgl(cTanggal.value)||'-'}</span><br>Orang Tua / Wali<br><br><br><br>( <span contenteditable="true">${s.ortu||'....................'}</span> )</p></div><div><p>Wali Kelas<br><br><br><br>( <span contenteditable="true">${wali||'....................'}</span> )</p></div><div><p>Kepala Madrasah<br><br><br><br>( <span contenteditable="true">${kepala||'MUHTADIN ASROR'}</span> )</p></div></div>
+</div>`;
+return hal1+hal2;
+}
+function renderCetak(){if(cSantri.value===''||cSantri.value==null){areaCetak.innerHTML='<p style="text-align:center;color:#999">Pilih kelas sing ono santri ne dulu.</p>';return;}let idx=+cSantri.value;areaCetak.innerHTML=buildRaporHTML(idx,cSemester.value,cTahun.value,cWali.value,cKepala.value,'',cSakit.value,cIzin.value,cAlpa.value,cCatatan.value);updateWatermark();}
+function cetakSemua(){let kelas=cKelas.value;let list=santri.map((s,i)=>({s,i})).filter(x=>x.s.kelas==kelas);if(!list.length)return alert('Belum ada santri!');let html='';list.forEach(x=>{html+=buildRaporHTML(x.i,cSemester.value,cTahun.value,cWali.value,cKepala.value,'',cSakit.value,cIzin.value,cAlpa.value,cCatatan.value);});areaCetak.innerHTML=html;updateWatermark();alert('✅ '+list.length+' rapor siap dicetak!');}
+if(!abTgl.value)abTgl.value=new Date().toISOString().slice(0,10);
+// init render ditangani loadFromDataJson()
+loadFromDataJson();
+</script></body></html>

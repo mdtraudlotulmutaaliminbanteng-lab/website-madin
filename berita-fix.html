@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berita - MDT RAUDLOTUL MUTA'ALIMIN Banteng</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f0f4f0;margin:0;padding:15px;color:#222}
+h1{color:#0b6e4f;margin:5px 0}h2{color:#0b6e4f;border-bottom:2px solid #0b6e4f;padding-bottom:5px}
+.card{background:#fff;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{padding:10px 16px;border:0;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-simpan{background:#0b6e4f;color:#fff}.btn-batal{background:#ddd}.btn-edit{background:#f59e0b;color:#fff}.btn-hapus{background:#ef4444;color:#fff}
+.berita{border-left:5px solid #0b6e4f}.berita img{max-width:100%;border-radius:8px;margin-top:8px}
+.tag{display:inline-block;background:#e0f2e9;color:#0b6e4f;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.tgl{color:#777;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a{display:block;text-align:center;background:#111827;color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-weight:bold}
+.grid a:nth-child(2){background:#2563eb}.grid a:nth-child(3){background:#dc2626}.grid a:nth-child(4){background:#059669}.grid a:nth-child(5){background:#7c3aed}.grid a:nth-child(6){background:#ea580c}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<a href="rapor31.html" style="display:inline-block;background:#ddd;color:#222;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:bold;">⬅️ Bali neng Rapor31</a>
+<h1>📰 Berita MDT RAUDLOTUL MUTA'ALIMIN Banteng</h1>
+<p>Berita Madrasah + Berita Nasional</p>
+<div class="card">
+<h2>✍️ Tambah / Edit Berita Madrasah</h2>
+<input id="judul" placeholder="Judul Berita - contoh: Santri Juara Lomba Tahfidz">
+<input id="tanggal" type="date">
+<select id="kategori"><option>Madrasah</option><option>Kegiatan</option><option>Prestasi</option><option>Pengajian</option><option>PPDB</option></select>
+<textarea id="isi" rows="4" placeholder="Isi berita..."></textarea>
+<input id="foto" type="file" accept="image/*">
+<button class="btn-simpan" onclick="simpan()">💾 Simpan Berita</button>
+<button class="btn-batal" onclick="batal()">Batal</button>
+<input id="cari" placeholder="🔍 Cari berita..." oninput="tampil()" style="margin-top:10px">
+</div>
+<div id="daftar"></div>
+<div class="card">
+<h2>🌐 Berita Nasional & Islam (Butuh Internet)</h2>
+<div class="grid">
+<a href="https://www.detik.com" target="_blank">detik.com</a>
+<a href="https://www.kompas.com" target="_blank">Kompas.com</a>
+<a href="https://www.republika.co.id" target="_blank">Republika</a>
+<a href="https://kemenag.go.id" target="_blank">Kemenag RI</a>
+<a href="https://www.nu.or.id" target="_blank">NU Online</a>
+<a href="https://www.muhammadiyah.or.id" target="_blank">Muhammadiyah</a>
+</div></div>
+<script>
+let KEY='berita_v32'; let editIdx=-1;
+let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+if(data.length==0){
+ data=[
+  {judul:'Penerimaan Santri Baru Tahun Ajaran Baru Dibuka',tanggal:new Date().toISOString().slice(0,10),kategori:'PPDB',isi:'MDT RAUDLOTUL MUTA\'ALIMIN Banteng membuka pendaftaran santri baru. Segera daftarkan putra-putri Bapak/Ibu ke sekretariat madrasah.',foto:''},
+  {judul:'Santri MDT RAUDLOTUL MUTA\'ALIMIN Raih Juara Lomba Tahfidz',tanggal:new Date().toISOString().slice(0,10),kategori:'Prestasi',isi:'Alhamdulillah santri kita berhasil meraih juara dalam lomba tahfidz tingkat kecamatan.',foto:''},
+  {judul:'Pengajian Akbar dan Haflah Akhirussanah',tanggal:new Date().toISOString().slice(0,10),kategori:'Pengajian',isi:'Akan dilaksanakan Pengajian Akbar dan Haflah Akhirussanah. Mohon kehadiran wali santri dan masyarakat.',foto:''}
+ ]; simpanLS();
+}
+document.getElementById('tanggal').value=new Date().toISOString().slice(0,10);
+function simpanLS(){localStorage.setItem(KEY,JSON.stringify(data));}
+function tampil(){
+ let q=(document.getElementById('cari').value||'').toLowerCase();
+ let html='<h2>📰 Daftar Berita Madrasah ('+data.length+')</h2>';
+ data.slice().reverse().forEach((b)=>{
+  let idx=data.indexOf(b);
+  if(q && !(b.judul.toLowerCase().includes(q)||b.isi.toLowerCase().includes(q))) return;
+  html+='<div class="card berita"><span class="tag">'+b.kategori+'</span> <span class="tgl">'+b.tanggal+'</span><h3>'+b.judul+'</h3><p>'+b.isi.replace(/\n/g,'<br>')+'</p>'+(b.foto?'<img src="'+b.foto+'">':'')+'<br><br><button class="btn-edit" onclick="edit('+idx+')">Edit</button> <button class="btn-hapus" onclick="hapus('+idx+')">Hapus</button></div>';
+ });
+ document.getElementById('daftar').innerHTML=html;
+}
+function simpan(){
+ let j=document.getElementById('judul').value.trim();
+ let isi=document.getElementById('isi').value.trim();
+ if(!j||!isi){alert('Judul & Isi wajib diisi');return;}
+ let obj={judul:j,tanggal:document.getElementById('tanggal').value,kategori:document.getElementById('kategori').value,isi:isi,foto:''};
+ let f=document.getElementById('foto').files[0];
+ let done=()=>{ if(editIdx>=0){data[editIdx]=obj;editIdx=-1;}else{data.push(obj);} simpanLS(); batal(); tampil(); alert('Berita tersimpan!'); };
+ if(f){ let r=new FileReader(); r.onload=e=>{obj.foto=e.target.result; done();}; r.readAsDataURL(f);} else { if(editIdx>=0) obj.foto=data[editIdx].foto; done(); }
+}
+function edit(i){ editIdx=i; let b=data[i]; document.getElementById('judul').value=b.judul; document.getElementById('tanggal').value=b.tanggal; document.getElementById('kategori').value=b.kategori; document.getElementById('isi').value=b.isi; window.scrollTo(0,0); }
+function hapus(i){ if(confirm('Hapus berita "'+data[i].judul+'"?')){ data.splice(i,1); simpanLS(); tampil(); } }
+function batal(){ editIdx=-1; document.getElementById('judul').value=''; document.getElementById('isi').value=''; document.getElementById('foto').value=''; }
+tampil();
+</script></body></html>
