@@ -45,9 +45,10 @@ let KEY='berita_v32'; let editIdx=-1;
 let data=JSON.parse(localStorage.getItem(KEY)||'[]');
 if(data.length==0){
  data=[
-  {judul:'Penerimaan Santri Baru Tahun Ajaran Baru Dibuka',tanggal:new Date().toISOString().slice(0,10),kategori:'PPDB',isi:'MDT RAUDLOTUL MUTA\'ALIMIN Banteng membuka pendaftaran santri baru. Segera daftarkan putra-putri Bapak/Ibu ke sekretariat madrasah.',foto:''},
-  {judul:'Santri MDT RAUDLOTUL MUTA\'ALIMIN Raih Juara Lomba Tahfidz',tanggal:new Date().toISOString().slice(0,10),kategori:'Prestasi',isi:'Alhamdulillah santri kita berhasil meraih juara dalam lomba tahfidz tingkat kecamatan.',foto:''},
-  {judul:'Pengajian Akbar dan Haflah Akhirussanah',tanggal:new Date().toISOString().slice(0,10),kategori:'Pengajian',isi:'Akan dilaksanakan Pengajian Akbar dan Haflah Akhirussanah. Mohon kehadiran wali santri dan masyarakat.',foto:''}
+  {judul:'PERINGATAN HARI SANTRI NASIONAL (HSN) TAHUN 2026',tanggal:'2026-10-22',kategori:'Kegiatan',isi:'Dalam rangka memperingati hari santri nasional tahun 2026 segenap asatidz madrasah diniyah RAUDOTUL MUTA\'ALIMIN BANTENG ziarah ke guru pondok pesantren yang mereka pernah menuntut ilmu disana, untuk tahun ini (putaran pertama) baru ke:\n1. pondok pesantren raudlotu muta\'aimin gemuh kendal\n2. pondok pesantren al-miftah donosari patebon kendal\n3. pondok pesantren al-musyafak kampir kendal\n4. pondok pesantren al fadlu 2 kaliwungu kendal\n5. pondok pesantren Darussalam saripan timur Jepara\n6. makam sunan kalijogo kadilangu demak',foto:'zaroh.jpg'},
+  {judul:'Penerimaan Santri Baru Tahun Ajaran Baru Dibuka',tanggal:'2026-12-10',kategori:'PPDB',isi:'MDT RAUDLOTUL MUTA\'ALIMIN Banteng membuka pendaftaran santri baru. Segera daftarkan putra-putri Bapak/Ibu ke sekretariat madrasah.',foto:''},
+  {judul:'Santri MDT RAUDLOTUL MUTA\'ALIMIN Raih Juara Lomba Tahfidz',tanggal:'2026-12-10',kategori:'Prestasi',isi:'Alhamdulillah santri kita berhasil meraih juara dalam lomba tahfidz tingkat kecamatan.',foto:''},
+  {judul:'Pengajian Akbar dan Haflah Akhirussanah',tanggal:'2026-12-10',kategori:'Pengajian',isi:'Akan dilaksanakan Pengajian Akbar dan Haflah Akhirussanah. Mohon kehadiran wali santri dan masyarakat.',foto:''}
  ]; simpanLS();
 }
 document.getElementById('tanggal').value=new Date().toISOString().slice(0,10);
