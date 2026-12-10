@@ -307,6 +307,7 @@ let nilai=loadKey('nilai_v31',['nilai_v30','nilai_v29'],{});
 let album=loadKey('album_v31',['album_v30','album_v29'],[]);
 let jadwal=loadKey('jadwal_v31',['jadwal_v30','jadwal_v29'],null);
 if(!jadwal){jadwal={};KELAS.forEach(k=>{jadwal[k]={};HARI.forEach(h=>jadwal[k][h]=[]);});}
+const DATA_PUBLIK={pengumuman:[{judul:'KHAFLAH AKHIRUSSANAH',tgl:'2026-12-31',isi:'Assalamualaikum Wr. Wb. Khaflah Akhirussanah TPQ Raudlotul Ulum akan dilaksanakan. Mohon doa dan kehadirannya.',penting:true}],album:[{judul:'gedung.jpg',tgl:'',foto:'gedung.jpg'},{judul:'USTAD MADIN',tgl:'2026-12-05',foto:'ustad-madin.jpg'}]};
 let pengumuman=loadKey('pengumuman_v31',['pengumuman_v30'],[]);
 let dokumen=loadKey('dokumen_v31',['dokumen_v30'],[]);
 let absen=loadKey('absen_v31',['absen_v30'],{});
