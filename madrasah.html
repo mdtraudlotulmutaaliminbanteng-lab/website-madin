@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MDTA Roudlotul Muta'alimin</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9}header{background:#14532d;color:#fff;padding:14px}nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff}nav button{border:1px solid #ccc;background:#fff;padding:8px 12px;border-radius:999px;font-weight:700}nav button.active{background:#14532d;color:#fff}main{max-width:980px;margin:auto;padding:14px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px}th{background:#dcfce7}input,select,textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;margin:4px 0}.btn{background:#14532d;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700}.btn2{background:#fff;border:1px solid #14532d;color:#14532d;padding:9px 12px;border-radius:8px;font-weight:700}.ijazah{border:3px double #000;padding:22px;background:#fff}.kop{text-align:center;border-bottom:2px solid #000}.field{display:flex;gap:8px;margin:6px 0}.field label{width:200px}.field input{flex:1}@media print{header,nav,.no-print{display:none}}</style></head><body>
+<header><button onclick="window.location.href='index.html'" style="margin:10px;padding:10px 16px;background:#fff;border-radius:8px;font-weight:bold;cursor:pointer">⬅️ Balik neng Website Utama</button>
+<h1>MDTA ROUDLOTUL MUTA'ALIMIN - Tersono, Batang</h1><p>No. Statistik: 311233250278 | TP 2026/2027</p></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const menus=[['beranda','Beranda'],['struktur','Struktur'],['fasilitas','Fasilitas'],['kurikulum','Kurikulum'],['pendaftaran','Pendaftaran'],['rapor','Cetak Rapor / Ijazah']];
+let cur='beranda'; let fasilitas=JSON.parse(localStorage.getItem('fasilitas')||'[{"nama":"WC","jml":"2"},{"nama":"","jml":""},{"nama":"","jml":""}]');
+function go(m){cur=m;document.getElementById('nav').innerHTML=menus.map(x=>`<button class="${cur==x[0]?'active':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');render();}
+function terbilang(n){const a=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];n=parseInt(n||0);if(n<12)return a[n];if(n<20)return a[n-10]+' Belas';if(n<100)return a[Math.floor(n/10)]+' Puluh '+(n%10?a[n%10]:'');return n;}
+function uploadSilabus(){
+  var f=document.getElementById('fSilabus').files[0];
+  var nm=document.getElementById('namaSilabus').value || (f?f.name:'Silabus');
+  if(!f){alert('Pilih File sik, Pak!');return;}
+  var r=new FileReader();
+  r.onload=function(e){
+    var arr=JSON.parse(localStorage.getItem('filesSilabus')||'[]');
+    arr.push({nama:nm, file:f.name, data:e.target.result});
+    localStorage.setItem('filesSilabus',JSON.stringify(arr));
+    alert('Berhasil Upload!');
+    tampilSilabus();
+  };
+  r.readAsDataURL(f);
+}
+function tampilSilabus(){
+  var el=document.getElementById('listSilabus'); if(!el) return;
+  var arr=JSON.parse(localStorage.getItem('filesSilabus')||'[]');
+  if(arr.length==0){el.innerHTML='<p><i>Durung ono file silabus.</i></p>';return;}
+  var s='<h4>Daftar Silabus:</h4>';
+  arr.forEach(function(it,i){
+    s+='<p>'+it.nama+' - '+it.file+' <a href="'+it.data+'" download="'+it.file+'">Download</a></p>';
+  });
+  el.innerHTML=s;
+}
+function hapusSilabus(i){
+  var arr=JSON.parse(localStorage.getItem('filesSilabus')||'[]');
+  arr.splice(i,1); localStorage.setItem('filesSilabus',JSON.stringify(arr)); tampilSilabus();
+}
+function render(){let h='';
+if(cur=='beranda')h=`<div class="card"><h2>Selamat Datang</h2><p>MDTA Roudlotul Muta'alimin - Tersono, Batang. Pendaftaran 2026/2027 dibuka: Rp. 20.000,- Syarat Foto Copy KK.</p><button class="btn" onclick="go('pendaftaran')">Daftar</button> <button class="btn2" onclick="go('rapor')">Cetak Rapor / Ijazah</button></div>`;
+if(cur=='struktur')h=`<div class="card"><h2>Struktur Pengurus</h2><table><tr><th>Jabatan</th><th>Nama</th></tr><tr><td><table><tr><th>Jabatan</th><th>Nama</th></tr><tr><td>Pelindung</td><td>Kepala Desa</td></tr><tr><td>Penasehat</td><td>Ky. A. Amin Machrus</td></tr><tr><td>Ketua</td><td>Hidayatullah</td></tr><tr><td>Sekretaris</td><td>Nasrudin</td></tr><tr><td>Bendahara</td><td>Ahmad Fathuri</td></tr><tr><td>Anggota</td><td>M. Hakim Arifudin, Mulyaman, Bambang A.W, Tuki, Yanto, Muadzin</td></tr></table><h3>Dewan Guru</h3><table><tr><th>Jabatan</th><th>Nama</th></tr><tr><td>1. Kepala Madin</td><td>Muhtadin Asror</td></tr><tr><td>2. Operator</td><td>Ust. Tarmudi</td></tr><tr><td>3. Sekretaris</td><td>Ust. Fachrudin</td></tr><tr><td>4. Bendahara</td><td>Ust. Maskuri</td></tr><tr><td>5. Sarpras</td><td>Wahidin</td></tr><tr><td>6. Humas</td><td>Ust. Ah Mudi</td></tr><tr><td>7. Kerohanian</td><td>Ust. Taryono</td></tr><tr><td>8. Kurikulum</td><td>Ust. Ahmad Sholechan dan Ust. Mahmudi</td></tr><tr><td>9. Extra Kulikuler</td><td>Ust. Nur Hadi</td></tr><tr><td>10. Kewirausahaan</td><td>Ust. Yahya</td></tr><tr><td>11. Staf Kesantrian</td><td>Ust. Mukminin dan Ust. Musthofa</td></tr><tr><td>12. Bagan Konseling</td><td>Ustadzah Nurul Khunaifah</td></tr><tr><td>13. Kebersihan</td><td>Ust. Mahsuni</td></tr><tr><td>14. Kesenian</td><td>Ust. Rokhmadi</td></tr></table></div>`;
+if(cur=='fasilitas')h=`<div class="card"><h2>Fasilitas - Bisa Diedit</h2><table><tr><th>No</th><th>Nama</th><th>Jumlah</th><th>Aksi</th></tr>${fasilitas.map((f,i)=>`<tr><td>${i+1}</td><td><input value="${f.nama}" onchange="fasilitas[${i}].nama=this.value;localStorage.setItem('fasilitas',JSON.stringify(fasilitas))"></td><td><input value="${f.jml}" onchange="fasilitas[${i}].jml=this.value;localStorage.setItem('fasilitas',JSON.stringify(fasilitas))"></td><td><button onclick="fasilitas.splice(${i},1);localStorage.setItem('fasilitas',JSON.stringify(fasilitas));render()">Hapus</button></td></tr>`).join('')}</table><br><button class="btn" onclick="fasilitas.push({nama:'',jml:''});localStorage.setItem('fasilitas',JSON.stringify(fasilitas));render()">+ Tambah</button></div>`;
+if(cur=='kurikulum')h=`<div class="card"><h2>Kurikulum - Panduan FKDT Tersono</h2><p><b>Kelas 1:</b> Al Qur'an An Nas-Al Kautsar, Tauhid Sulamut Diyanah, Fiqih, Akhlak Udi Susilo I, Tarih, Bahasa Arab</p><p><b>Kelas 2:</b> Tajwid Jawan, Tauhid, Fiqih, Akhlak Udi Susilo II, Tarih, Bahasa Arab</p><p><b>Kelas 3:</b> Tajwid, Hadits Juz I, Tauhid Aqidatul Awam, Fiqih Mabadi III, Akhlak Alala, Tarih Khulasoh I</p><p><b>Kelas 4:</b> Hidayatus Sibyan, Hadits, Tauhid, Fiqih, Akhlak Muntakhobat, Tarih Khulasoh II, Bahasa Arab</p><div id="tampilKurikulum"></div><hr><h3>📚 Silabus - Upload File</h3><p>Upload file Silabus (Excel / Word / PDF)</p><input type="file" id="fSilabus" accept=".xlsx,.xls,.doc,.docx,.pdf"><br><input id="namaSilabus" placeholder="Contoh: Silabus Kelas 1 - Semester 1" style="margin-top:8px"><br><button class="btn" onclick="uploadSilabus()">Upload & Simpan</button><div id="listSilabus" style="margin-top:12px"></div></div>`;
+if(cur=='pendaftaran')h=`<div class="card"><h2>Pendaftaran 2026/2027</h2><p>Biaya: Rp. <input id="biayaDaftar" value="20000" style="width:90px"> Syarat: <b>Foto Copy KK</b></p><input id="n1" placeholder="Nama Lengkap"><input id="n4" placeholder="NIK">
+<input id="n12" placeholder="NISN">
+<input id="n5" placeholder="No. KK"><input id="n2" placeholder="Tempat, Tanggal Lahir"><input id="n3" placeholder="Nama Orang Tua">
+<input id="n6" placeholder="Alamat Lengkap">
+<input id="n7" placeholder="No. HP Orang Tua">
+<input id="n8" placeholder="Nama Ayah">
+<input id="n9" placeholder="Nama Ibu">
+<input id="n10" placeholder="Asal Sekolah / TK"><button class="btn" onclick="alert('Berhasil Daftar: '+document.getElementById('n1').value)">Daftar</button>
+<select id="n11"><option>Laki-laki</option><option>Perempuan</option></select>
+<p>Upload KK (JPG / PNG / PDF):</p><input type="file" id="fileKK" accept=".jpg,.png,.pdf"></div>`;
+if(cur=='rapor')h=`<div class="card"><h2>Cetak Rapor / Ijazah</h2><p>Kelas 1-5 = Rapor, Kelas 6 = Ijazah Otomatis. Tulisan pena diketik manual.</p><label>Pilih Kelas</label><select id="k" onchange="formRapor()"><option value="">-- Pilih --</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><div id="fr"></div></div>`;
+document.getElementById('app').innerHTML=h;if(cur=='kurikulum')loadKurikulum();}
+function formRapor(){let k=document.getElementById('k').value;let el=document.getElementById('fr');if(k!='6'){el.innerHTML=`<h3>Rapor Kelas ${k}</h3><input placeholder="Nama Santri"><input placeholder="NIS"><button class="btn" onclick="window.print()">Cetak Rapor</button>`;return;}
+el.innerHTML=`<h3>IJAZAH Kelas 6 - Tulisan Pena Ketik Manual</h3><div class="ijazah"><div class="kop"><div style="font-size:40px">🦅</div><p>KEMENTERIAN AGAMA REPUBLIK INDONESIA</p><h2>IJAZAH - PENDIDIKAN MADRASAH DINIYAH TAKMILIYAH ULA</h2></div><p style="text-align:center;font-size:26px"><b>IJAZAH</b></p><p style="text-align:center">Nomor Statistik: 311233250278</p><div class="field"><label>Tahun Pelajaran</label><input value="1446 / 1447"></div><div class="field"><label>Nomor Ijazah</label><input value="015 / MDT-03 / 33-25-06 / 1801 / 2026"></div><div class="field"><label>Nama</label><input value="MUHAMMAD FATA JAISYILLAH EROS"></div><div class="field"><label>Nomor Induk</label><input value="306"></div><div class="field"><label>Tempat, Tgl Lahir</label><input value="Batang, 31 Januari 2014"></div><div class="field"><label>Nama Orang Tua</label><input value="Muhammad Saeful Eros"></div><p style="text-align:center"><b>Dinyatakan LULUS</b></p><div class="field"><label>Tanggal</label><input value="Batang, 1 Syaban 1447 H / 20 Januari 2026 M"></div><div class="field"><label>Kepala Madrasah</label><input value="Muhtadin Asror"></div></div><br><div class="ijazah"><h3 style="text-align:center">DAFTAR NILAI</h3><div class="field"><label>Nama</label><input value="MUHAMMAD FATA JAISYILLAH EROS"></div><div class="field"><label>No. Induk</label><input value="306"></div><div class="field"><label>No. Ujian</label><input value="006"></div><table><tr><th>Mapel</th><th>Nilai Angka</th><th>Nilai Huruf</th></tr>${[['Al Quran - Hadits',50],['Aqidah - Akhlak',61],['Fiqih',73],['SKI',67],['Bahasa Arab',50],['Praktek Ibadah',65]].map(m=>`<tr><td>${m[0]}</td><td><input type="number" class="nil" value="${m[1]}" oninput="hitung()"></td><td><span class="hur">${terbilang(m[1])}</span></td></tr>`).join('')}<tr><th>JUMLAH</th><th id="jml">366</th><th></th></tr><tr><th>RATA-RATA</th><th id="rata">61</th><th id="rataH">Enam Puluh Satu</th></tr></table><p style="text-align:right">Batang, 1 Syaban 1447 H / 20 Januari 2026 M<br>Kepala Madrasah<br><br><br><b>Muhtadin Asror</b></p></div><br><button class="btn no-print" onclick="window.print()">Cetak Ijazah</button>`;hitung();}
+function hitung(){let els=document.querySelectorAll('.nil');let s=0;els.forEach((e,i)=>{let v=parseInt(e.value||0);s+=v;document.querySelectorAll('.hur')[i].textContent=terbilang(v)});document.getElementById('jml').textContent=s;let r=Math.round(s/els.length);document.getElementById('rata').textContent=r;document.getElementById('rataH').textContent=terbilang(r);}
+go('beranda');
+function loadKurikulum(){
+  var data = localStorage.getItem('kurikulumFKDT');
+  if(!data){ data = "Kelas 1: Al Qur'an An Nas-Al Kautsar, Tauhid Sulamut Diyanah, Fiqih, Akhlak Udi Susilo I, Tarih, Bahasa Arab\nKelas 2: Tajwid Jawan, Tauhid, Fiqih, Akhlak Udi Susilo II, Tarih, Bahasa Arab\nKelas 3: Tajwid, Hadits Juz I, Tauhid Aqidatul Awam, Fiqih Mabadi III, Akhlak Alala, Tarih Khulasoh I\nKelas 4: Hidayatus Sibyan, Hadits, Tauhid, Fiqih, Akhlak Muntakhobat, Tarih Khulasoh II, Bahasa Arab"; }
+  var el = document.getElementById('tampilKurikulum');
+  if(el){
+    el.innerHTML = data.replace(/\n/g, '<br><br>');
+    el.innerHTML += '<br><button onclick="editKurikulum()" style="background:#f59e0b;color:white;border:none;padding:8px 15px;border-radius:5px;cursor:pointer;margin-top:10px">Edit Kurikulum</button><div id="editKurikulumBox" style="display:none;margin-top:10px"><textarea id="inputKurikulum" rows="6" style="width:100%;padding:10px"></textarea><br><button onclick="simpanKurikulum()" style="background:#16a34a;color:white;border:none;padding:8px 15px;border-radius:5px;cursor:pointer;margin-top:5px">Simpan Kurikulum</button></div>';
+  }
+}
+function editKurikulum(){
+  var b = document.getElementById('editKurikulumBox');
+  var t = document.getElementById('inputKurikulum');
+  var data = localStorage.getItem('kurikulumFKDT');
+  if(!data){ data = document.getElementById('tampilKurikulum').innerText.replace('Edit Kurikulum','').replace('Simpan Kurikulum',''); }
+  t.value = data;
+  b.style.display = 'block';
+}
+function simpanKurikulum(){
+  var v = document.getElementById('inputKurikulum').value;
+  localStorage.setItem('kurikulumFKDT', v);
+  document.getElementById('editKurikulumBox').style.display = 'none';
+  loadKurikulum();
+  alert('Kurikulum tersimpan!');
+}
+</script></body></html>

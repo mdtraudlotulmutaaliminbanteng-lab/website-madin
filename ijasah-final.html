@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><title>Ijazah - MDT Raudlotul Muta'alimin</title>
+<style>
+@page{size:A4;margin:0}
+body{margin:0;background:#ddd;font-family:Arial}
+.form{max-width:800px;margin:12px auto;background:#fff;padding:16px;border-radius:10px}
+.form label{display:block;font-size:12px;font-weight:bold;margin-top:8px}
+.form input,.form select{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.btn{margin-top:12px;padding:12px;width:100%;background:#0a6b2e;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;font-size:16px}
+.kertas{width:210mm;height:297mm;margin:0 auto;background:#fff;padding:3cm 3.5cm 3.5cm 3.5cm;box-sizing:border-box;overflow:hidden;page-break-after:always}
+.kertas-depan .bingkaib{width:15cm;height:23cm}
+.kertas-depan{display:flex;align-items:center;justify-content:center;padding:0}
+.bingkaib{border:none;padding:0;min-height:0}
+.center{text-align:center}
+.logo{width:105px;display:block;margin:0 auto 4px}
+.judul{font-size:40px;color:#1a6bb5;letter-spacing:5px;margin:5px 0;font-weight:900}
+.lulus{font-size:36px;letter-spacing:14px;text-align:center;margin:18px 0;font-weight:900}
+.isi{font-family:"Times New Roman",serif;font-size:17px;line-height:1.4}
+.isi table{width:100%;font-size:17px}
+.isi td{padding:2px 0;vertical-align:top}
+.isi td:first-child{width:200px}
+.b{font-weight:bold}
+.bawah{display:flex;justify-content:space-between;align-items:flex-end;padding-left:25mm;margin-top:5mm}
+.foto{width:3cm;height:4cm;border:1px solid #000;position:relative;overflow:hidden;background:#fff;flex-shrink:0}
+.foto span{position:absolute;left:0;right:0;top:65px;text-align:center;font-size:12px}
+.foto img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.ttd{width:280px;font-family:"Times New Roman",serif;text-align:center;line-height:1.4}
+.ttd p{margin:0}
+.ttd .ruang-ttd{height:13mm}
+@media print{
+body{background:#fff}
+.form,.btn{display:none !important}
+.kertas{margin:0;padding:3cm 2cm 3.5cm 3.5cm;box-shadow:none;page-break-after:always.kertas-depan{padding:0}}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head><body>
+<div class="form">
+<h2 style="text-align:center;margin:0">ISI DATA IJAZAH - MDT RAUDLOTUL MUTA'ALIMIN</h2>
+<label>Pilih Kelas <select id="inKelas"><option>-- Pilih Kelas --</option><option>SIFIR A</option><option>SIFIR B</option><option>KELAS 1</option><option>KELAS 2</option><option>KELAS 3</option><option>KELAS 4</option><option>KELAS 5</option><option>WUSTHO</option></select></label>
+<div class="row"><div><label>Tahun Awal <input id="inTh1" value="2025"></label></div><div><label>Tahun Akhir <input id="inTh2" value="2026"></label></div></div>
+<label>Nama Lengkap <select id="inNama"></select></label>
+<label>Nomor Induk <input id="inNis" placeholder="NIS"></label>
+<label>Tempat, Tanggal Lahir <input id="inTtl" placeholder="Tersono, 12 Januari 2015"></label>
+<label>Nama Orang Tua <input id="inOrtu" placeholder="Nama orang tua"></label>
+<div class="row"><div><label>Tgl Masehi <input id="inTglM" value="Tersono, 20 Juni 2026"></label></div><div><label>Tgl Hijriyah <input id="inTglH" value="24 Dzulhijjah 1447 H"></label></div></div>
+<label>Kepala <input id="inKepala" value="MUHTADIN ASROR"></label>
+<label>Foto <input type="file" id="inFoto" accept="image/*"></label>
+<label>No. UA <input id="inNoUA" placeholder="No. Ujian Akhir"></label>
+<label>Nilai - Al-Qur'an <input id="n1" placeholder="Angka, contoh: 85"></label>
+<label>Nilai - Hadits <input id="n2"></label>
+<label>Nilai - Aqidah <input id="n3"></label>
+<label>Nilai - Akhlaq <input id="n4"></label>
+<label>Nilai - Fiqih <input id="n5"></label>
+<label>Nilai - Tarikh Islam <input id="n6"></label>
+<label>Nilai - Bahasa Arab <input id="n7"></label>
+<label>Nilai - Arab Pegon <input id="n8"></label>
+<label>Nilai - Imla <input id="n9"></label>
+<label>Nilai - Praktek Ibadah <input id="n10"></label>
+<label>Nilai - Muatan Lokal c <input id="n11" placeholder="Kosongi nek ora ono"></label>
+<button class="btn" onclick="window.print()">CETAK IJAZAH INI</button>
+</div>
+
+<div class="kertas kertas-depan">
+<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.08;z-index:0;pointer-events:none;"><img src="logo-hitam-putih.png" style="width:380px;"></div>
+<div class="bingkaia"><div class="bingkaib">
+<img class="logo" src="logo-kemenag.jpg" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/2/2d/Logo_Kementerian_Agama_Republik_Indonesia.png'">
+<p class="center" style="font-family:'Times New Roman';margin:0"><b>KEMENTERIAN AGAMA<br>REPUBLIK INDONESIA</b></p>
+<p class="center judul">IJAZAH</p>
+<p class="center" style="font-family:'Times New Roman'"><b>PENDIDIKAN<br>MADRASAH DINIYAH TAKMILIYAH ULA<br>TAHUN PELAJARAN <span id="oTh1">2025</span> / <span id="oTh2">2026</span></b></p>
+<p class="center" style="font-family:'Times New Roman'"><b>Nomor : <span id="oNomor">-</span></b></p>
+<div class="isi">
+<p>Kepala Madrasah Diniyah Takmiliyah Ula <b>Madrasah Diniyah Takmiliyah Raudlotul Muta'alimin</b> menerangkan bahwa :</p>
+<table><tr><td>Nama Lengkap</td><td>: <span class="b" id="oNama">-</span></td></tr>
+<tr><td>Nomor Induk Santri</td><td>: <span class="b" id="oNis">-</span></td></tr>
+<tr><td>Tempat, Tanggal Lahir</td><td>: <span class="b" id="oTtl">-</span></td></tr>
+<tr><td>Nama Orang Tua/Wali</td><td>: <span class="b" id="oOrtu">-</span></td></tr></table>
+<p class="lulus">LULUS</p>
+<p>Dari Pendidikan Diniyah Takmiliyah Ula <b>Madrasah Diniyah Takmiliyah Raudlotul Muta'alimin</b><br>Nomor Statistik <b>311233250278</b><br>Berdasarkan penilaian sebagaimana ketentuan yang berlaku.</p>
+</div>
+<div class="bawah">
+<div class="foto" id="fotoBox"><span>PAS FOTO</span></div>
+<div class="ttd"><p><span id="oTglM">Tersono, 20 Juni 2026</span> M<br><span id="oTglH">24 Dzulhijjah 1447 H</span> H</p><p style="margin-top:10px">Kepala, MDT Raudlotul Muta'alimin</p><div class="ruang-ttd"></div><p><b><u id="oKepala">MUHTADIN ASROR</u></b></p></div>
+</div>
+</div>
+</div></div></div>
+</div></div></div>
+
+<!-- LEMBAR BELAKANG -->
+<div class="kertas"><div style="padding:2mm 3mm;font-family:'Times New Roman';font-size:17px">
+<p style="text-align:center;margin:0;line-height:1.6"><b>Daftar Nilai Ujian Akhir Madrasah Diniyah Takmiliyah Ula</b><br><span id="oMadTopB"></span><br>Tahun Pelajaran <span id="oThB">2025 / 2026</span></p>
+<p style="margin:25px 0 15px;line-height:1.8">No. Induk &nbsp;: <span id="oNisB">-</span><br>Nama &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span id="oNamaB">-</span><br>No. UA &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span id="oNoUA">-</span></p>
+<table border="1" cellspacing="0" cellpadding="3" style="width:100%;border-collapse:collapse;text-align:center">
+<tr><td>No</td><td>Bidang Studi</td><td>Nilai<br>Angka</td><td>Nilai<br>Huruf</td></tr>
+<tr><td>1</td><td style="text-align:left">Keagamaan</td><td></td><td></td></tr>
+<tr><td></td><td style="text-align:left">a. Al-Qur'an</td><td id="v1">-</td><td id="h1">-</td></tr>
+<tr><td></td><td style="text-align:left">b. Hadits</td><td id="v2">-</td><td id="h2">-</td></tr>
+<tr><td></td><td style="text-align:left">c. Aqidah</td><td id="v3">-</td><td id="h3">-</td></tr>
+<tr><td></td><td style="text-align:left">d. Akhlaq</td><td id="v4">-</td><td id="h4">-</td></tr>
+<tr><td></td><td style="text-align:left">e. Fiqih</td><td id="v5">-</td><td id="h5">-</td></tr>
+<tr><td></td><td style="text-align:left">f. Tarikh Islam</td><td id="v6">-</td><td id="h6">-</td></tr>
+<tr><td></td><td style="text-align:left">g. Bahasa Arab</td><td id="v7">-</td><td id="h7">-</td></tr>
+<tr><td>2</td><td style="text-align:left">Muatan Lokal</td><td></td><td></td></tr>
+<tr><td></td><td style="text-align:left">a. Arab pegon</td><td id="v8">-</td><td id="h8">-</td></tr>
+<tr><td></td><td style="text-align:left">b. Imla</td><td id="v9">-</td><td id="h9">-</td></tr>
+<tr><td></td><td style="text-align:left">c. <span id="v10label">Praktek Ibadah</span></td><td id="v10">-</td><td id="h10">-</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Jumlah</b></td><td id="vTotal">-</td><td id="vTotalHuruf"></td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Rata-rata</b></td><td id="vRata">-</td><td id="vRataHuruf"></td></tr>
+</table>
+<br>
+<br>
+<p style="text-align:right;margin-top:10px"><span id="oTglB"></span><br>Kepala Madrasah Diniyah Takmiliyah Ula<br><span id="oMadB"></span><br><br><br><b><br><u id="oKepalaB"></u></b></p>
+</div></div>
+
+<script>
+function terbilang(a){let x=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];a=parseInt(a);if(a<12)return x[a];if(a<20)return x[a-10]+' Belas';if(a<100)return x[Math.floor(a/10)]+' Puluh ' +x[a%10];if(a<1000){if(Math.floor(a/100)==1)return 'Seratus '+terbilang(a%100);return x[Math.floor(a/100)]+' Ratus '+terbilang(a%100);}
+return ''; }
+function sync(){oTh1.textContent=inTh1.value;oTh2.textContent=inTh2.value;oNomor.textContent=inNis.value||'-';oNama.textContent=inNama.value||'-';oNis.textContent=inNis.value||'-';oTtl.textContent=inTtl.value||'-';oOrtu.textContent=inOrtu.value||'-';oTglM.textContent=inTglM.value;oTglH.textContent=inTglH.value;oKepala.textContent=inKepala.value;
+if(document.getElementById('oTglB'))oTglB.textContent=inTglM.value;
+if(document.getElementById('oMadB'))oMadB.textContent="Madrasah Diniyah Takmiliyah Raudlotul Muta'alimin";
+if(document.getElementById('oMadTopB'))oMadTopB.textContent="Madrasah Diniyah Takmiliyah Raudlotul Muta'alimin";
+if(document.getElementById('oKepalaB'))oKepalaB.textContent=inKepala.value;
+oThB.textContent=inTh1.value+' / '+inTh2.value;oNisB.textContent=inNis.value||'-';oNamaB.textContent=inNama.value||'-';oNoUA.textContent=inNoUA.value||'-';let tot=0;for(let i=1;i<=10;i++){let v=document.getElementById('n'+i).value;document.getElementById('v'+i).textContent=v||'-';document.getElementById('h'+i).textContent=v?terbilang(v):'-';if(v)tot+=parseFloat(v)||0;}vTotal.textContent=tot||'-';let cnt=0;for(let i=1;i<=10;i++){if(document.getElementById('n'+i).value)cnt++;}
+let rata=cnt?(tot/cnt):0;
+let rataBulat=Math.round(rata*100)/100;
+document.getElementById('vRata').textContent=cnt?rataBulat:'-';
+let rataHuruf='-';if(cnt){let bulat=Math.floor(rata);let koma=Math.round((rata-bulat)*100);rataHuruf=terbilang(bulat);if(koma)rataHuruf+=' Koma '+terbilang(koma);}
+document.getElementById('vRataHuruf').textContent=rataHuruf;
+document.querySelectorAll('[id="vTotalHuruf"]').forEach(e=>e.textContent=tot?terbilang(tot):'-');}
+document.querySelectorAll('.form input, .form select').forEach(e=>e.addEventListener('input',sync));
+inFoto.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{fotoBox.innerHTML='<img src="'+ev.target.result+'">'};r.readAsDataURL(f);});
+sync();
+</script>
+<script>
+function isiSantriIjazah(){
+ var k = document.getElementById('inKelas');
+var n = document.getElementById('inNama');
+  if(!k || !n) return;
+  function normal(s){ return String(s||'').toUpperCase().replace('KELAS','').replace(/[^A-Z0-9]/g,''); }
+  var kelasDipilih = normal(k.options[k.selectedIndex].text);
+  n.innerHTML = '';
+  var opt0 = document.createElement('option');
+  opt0.value = '';
+  opt0.textContent = 'Pilih Nama';
+  n.appendChild(opt0);
+  var list = ambilSantri();
+console.log('LIST=' + list.length);
+  for(var i=0; i<list.length; i++){
+    var s = list[i];
+    var nama = s.nama || s.namaSantri || '';
+    var kelasS = normal(s.kelas || s.kelasSantri || '');
+    if(!nama) continue;
+    if(kelasDipilih && kelasDipilih !== 'PILIH' && kelasS && kelasS !== kelasDipilih) continue;
+    var o = document.createElement('option');
+    o.value = nama;
+    o.textContent = nama;
+    n.appendChild(o);
+  }
+}
+var _daftarSantri = [];
+function ambilSantri(){
+  if(_daftarSantri.length) return _daftarSantri;
+  var keys = ['santri_v31','santri_v30','santri_v29'];
+  for(var li=0; li<keys.length; li++){
+    try{
+      var v = localStorage.getItem(keys[li]);
+      if(!v) continue;
+      var s = JSON.parse(v);
+      if(Array.isArray(s) && s.length) return s;
+    }catch(e){}
+  }
+  return [];
+}
+window.addEventListener('message', function(e){
+  var d = e.data || {};
+  if(d.type === 'daftarSantri' && Array.isArray(d.list)){
+    _daftarSantri = d.list;
+    isiSantriIjazah();
+  }
+});
+setTimeout(function(){
+  try{ window.parent.postMessage({type:'mintaSantri'}, '*'); }catch(e){}
+}, 500);
+setInterval(function(){
+  if(!_daftarSantri.length){
+    try{ window.parent.postMessage({type:'mintaSantri'}, '*'); }catch(e){}
+  }
+}, 2000);
+isiSantriIjazah();
+var _ijKelasEl = document.getElementById('inKelas');
+if(_ijKelasEl) _ijKelasEl.addEventListener('change', isiSantriIjazah);
+</script>
+<script>
+function unduhPDF(){
+  window.print();
+}
+</script>
+
+</body></html>
