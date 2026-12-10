@@ -124,7 +124,7 @@ body *{visibility:hidden!important}
 <div class="card"><b>📸 Album Foto Terbaru</b><div id="albumHome" style="margin-top:10px"></div><button class="btn" style="margin-top:10px" onclick="show('album',document.querySelectorAll('.sidebar button')[13])">Lihat Semua Album →</button></div>
 <div class="card"><b>📅 Jadwal Dina Iki - <span id="hariIniLabel"></span></b><div id="jadwalHariIni" style="margin-top:10px"></div><button class="btn" style="margin-top:10px" onclick="show('jadwal',document.querySelectorAll('.sidebar button')[11])">Lihat Jadwal Lengkap →</button></div>
 <div class="card"><b>Jumlah Santri Per Kelas - Otomatis</b><div id="statKelasHome" style="margin-top:10px"></div></div></div>
-<div class="card"><b>📋 Daftar Pendaftar - <span id="jmlPendaftarHome">0</span></b></div>
+<div class="card"><b>📋 Daftar Pendaftar - 1</b></div>
 <div id="pengumuman" class="page" style="display:none"><h2>📢 Pengumuman</h2>
 <div class="card no-print"><b>➕ Buat Pengumuman Baru</b>
 <div class="row"><div><span class="lbl">Judul Pengumuman *</span><input id="pJudul" placeholder="Contoh: Libur Maulid Nabi"></div><div><span class="lbl">Tanggal</span><input id="pTgl" type="date"></div><div><span class="lbl">Penting?</span><select id="pPenting"><option value="0">Biasa</option><option value="1">⚠️ Penting / Mendesak</option></select></div></div>
@@ -562,6 +562,5 @@ window.addEventListener('message', function(e){
   }
 });
 isiJadwalSokoFoto();
-setInterval(function(){var a=document.getElementById('jmlPendaftar');var b=document.getElementById('jmlPendaftarHome');if(a&&b)b.innerText=a.innerText;},500);
 </script>
 </body></html>
