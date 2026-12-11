@@ -81,7 +81,8 @@ tampil();
 window.addEventListener('load', ()=>{
   let cs=[...document.querySelectorAll('.card')];
   let f=cs.find(c=>c.textContent.includes('Tambah / Edit'));
-  if(f) f.parentElement.appendChild(f);
+  let n=cs.find(c=>c.textContent.includes('Berita Nasional'));
+  if(f && n) n.after(f);
 });
 </script>
 </body></html>
