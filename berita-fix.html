@@ -78,11 +78,13 @@ function batal(){ editIdx=-1; document.getElementById('judul').value=''; documen
 tampil();
 </script>
 <script>
-setTimeout(()=>{
-  let cs=[...document.querySelectorAll('.card')];
-  let f=cs.find(c=>c.textContent.includes('Tambah / Edit'));
-  let n=cs.find(c=>c.textContent.includes('Berita Nasional'));
-  if(f && n) n.after(f);
+setTimeout(function(){
+  let h=[...document.querySelectorAll('h2')].find(x=>x.textContent.includes('Tambah'));
+  let nCard=[...document.querySelectorAll('h2')].find(x=>x.textContent.includes('Berita Nasional')).closest('.card');
+  if(!h || !nCard) return;
+  let move=[]; let cur=h;
+  while(cur && cur!==nCard){ let nxt=cur.nextElementSibling; move.push(cur); cur=nxt; }
+  let a=nCard; move.forEach(el=>{ a.after(el); a=el; });
 }, 500);
 </script>
 </body></html>
