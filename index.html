@@ -137,7 +137,25 @@ body *{visibility:hidden!important}
 
 <div id="profil" class="page" style="display:none"><h2>Profil Madrasah</h2>
 <div class="card no-print hint">✏️ Klik tulisan e langsung iso diketik.</div>
-<div class="card no-print"><button class="btn btn2" onclick="saveProfil()">💾 Simpan Profil</button> <button class="btn" onclick="window.print()">🖨️ Print / PDF</button></div>
+<div class="card no-print"><button class="btn btn2" onclick="saveProfil()">💾 Simpan Profil</button> <button class="btn" onclick="window.print()">🖨️ Print / PDF</button><a href="PIAGAM_RM.pdf" target="_blank" style="background:#1a7a3a;color:white;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:bold">📄 Lihat Piagam Izin Operasional (PDF)</a></div>
+<div class="card no-print" style="background:#e8f5e9;border:2px dashed #1a7a3a">
+<b>📄 Upload Dokumen Lembaga (PDF)</b><br>
+<span style="font-size:13px">Pilih file PDF, kasih jeneng, pencet Tambah. Ora usah ngedit kode maneh.</span><br><br>
+<input type="file" id="upDokumenProfil" accept=".pdf">
+<input type="text" id="namaDokumenProfil" placeholder="Contoh: IJOP / Piagam / Ijazah" style="padding:8px;border-radius:8px;border:1px solid #ccc;width:60%">
+<button class="btn btn2" onclick="tambahDokumenProfil()">+ Tambah Dokumen</button>
+<div id="listDokumenProfil" style="margin-top:10px"></div>
+<div style="margin-top:10px;font-size:13px">📂 <b>Dokumen Resmi:</b><br>
+<a href="PIAGAM_RM.pdf" target="_blank" style="display:inline-block;background:#1a7a3a;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;margin:3px">📄 Piagam Izin Operasional</a>
+<a href="IJOP_RM.pdf" target="_blank" style="display:inline-block;background:#1a7a3a;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;margin:3px">📄 IJOP</a>
+</div>
+</div>
+<script>
+function tambahDokumenProfil(){let f=document.getElementById('upDokumenProfil').files[0];let nm=document.getElementById('namaDokumenProfil').value||(f?f.name:'Dokumen');if(!f)return alert('Pilih file PDF dulu, Pak!');let r=new FileReader();r.onload=e=>{let list=JSON.parse(localStorage.getItem('dokumen_profil_v31')||'[]');list.push({nama:nm,data:e.target.result});localStorage.setItem('dokumen_profil_v31',JSON.stringify(list));tampilDokumenProfil();alert('✅ Dokumen tersimpan!');};r.readAsDataURL(f);}
+function tampilDokumenProfil(){let el=document.getElementById('listDokumenProfil');if(!el)return;let list=JSON.parse(localStorage.getItem('dokumen_profil_v31')||'[]');el.innerHTML=list.map((d,i)=>'<div style="margin:4px 0">📄 '+d.nama+' <a href="'+d.data+'" target="_blank" style="color:#1a7a3a;font-weight:bold">Lihat / Download</a> <button onclick="hapusDokumenProfil('+i+')" style="color:red;border:none;background:none;cursor:pointer">❌ Hapus</button></div>').join('')||'<span style="font-size:13px;color:#666">Durung ono dokumen tambahan.</span>';}
+function hapusDokumenProfil(i){if(!confirm('Hapus dokumen iki?'))return;let list=JSON.parse(localStorage.getItem('dokumen_profil_v31')||'[]');list.splice(i,1);localStorage.setItem('dokumen_profil_v31',JSON.stringify(list));tampilDokumenProfil();}
+setTimeout(tampilDokumenProfil,500);
+</script>
 <div class="card" id="profilArea">
 <div class="header-profil"><img src="logo.jpg" class="logo-profil" onerror="this.style.display='none'"><div><h3 contenteditable="true" style="margin:0">MADRASAH DINIYAH TAKMILIYAH RAUDLOTUL MUTA'ALIMIN</h3><p><span contenteditable="true">Dk Banteng Rt 03 / Rw 01, Desa Banteng, Kec. Tersono, Kab. Batang, Jawa Tengah 51272</span></p></div></div>
 <h4>I. IDENTITAS MADIN</h4>
