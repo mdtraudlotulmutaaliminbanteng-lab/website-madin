@@ -565,26 +565,12 @@ window.addEventListener('message', function(e){
 });
 isiJadwalSokoFoto();
 </script>
-<script>
-setTimeout(function(){
-  let semua = [...document.querySelectorAll('h1,h2,h3,p,div')];
-  let judul = semua.find(e=>e.textContent.includes('MADRASAH DINIYAH TAKMILIYAH'));
-  if(judul){
-    judul.style.whiteSpace='normal';
-    judul.style.wordBreak='break-word';
-    judul.style.maxWidth='100%';
-    judul.style.lineHeight='1.3';
-    judul.style.textAlign='center';
-    let wadah = judul.parentElement;
-    if(wadah){
-      wadah.style.display='flex';
-      wadah.style.flexDirection='column';
-      wadah.style.alignItems='center';
-      wadah.style.textAlign='center';
-      wadah.style.whiteSpace='normal';
-      wadah.style.maxWidth='100%';
-    }
+<style>
+  h1, h2 {
+    white-space: normal !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+    line-height: 1.3 !important;
   }
-}, 500);
-</script>
+</style>
 </body></html>
