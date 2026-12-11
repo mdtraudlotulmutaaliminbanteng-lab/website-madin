@@ -573,4 +573,13 @@ isiJadwalSokoFoto();
     line-height: 1.3 !important;
   }
 </style>
+  <script>
+fetch('data.json').then(r=>r.json()).then(d=>{
+  if(d.santri){santri=d.santri;ustadz=d.ustadz||ustadz;nilai=d.nilai||nilai;album=d.album||album;jadwal=d.jadwal||jadwal;pengumuman=d.pengumuman||pengumuman;dokumen=d.dokumen||dokumen;absen=d.absen||absen;tagihan=d.tagihan||tagihan;mapelPerKelas=d.mapelPerKelas||mapelPerKelas;if(d.visiMisi)visiMisi=d.visiMisi;if(d.profilHtml){document.getElementById('profilArea').innerHTML=d.profilHtml;} updateStats(); if(typeof renderNilai=='function')renderNilai(); if(typeof renderRekap=='function')renderRekap(); if(typeof renderJadwal=='function')renderJadwal(); if(typeof renderAlbum=='function')renderAlbum(); if(typeof renderPengumuman=='function')renderPengumuman();}
+}).catch(e=>{});
+if(new URLSearchParams(location.search).get('mode')=='lihat'){
+  document.querySelectorAll('[contenteditable]').forEach(e=>e.contentEditable=false);
+  document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Simpan')||b.textContent.includes('Tambah')||b.textContent.includes('Hapus')||b.textContent.includes('Backup')||b.textContent.includes('Upload')) b.style.display='none';});
+}
+</script>
 </body></html>
