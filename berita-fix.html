@@ -18,7 +18,7 @@ button{padding:10px 16px;border:0;border-radius:8px;cursor:pointer;font-weight:b
 <a href="index.html" style="display:inline-block;background:#ddd;color:#222;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:bold;">⬅️ Bali neng Beranda</a>
 <h1>📰 Berita MDT RAUDLOTUL MUTA'ALIMIN Banteng</h1>
 <p>Berita Madrasah + Berita Nasional</p>
-<div class="card">
+<div id="daftar"></div>
 <h2>✍️ Tambah / Edit Berita Madrasah</h2>
 <input id="judul" placeholder="Judul Berita - contoh: Santri Juara Lomba Tahfidz">
 <input id="tanggal" type="date">
@@ -76,4 +76,12 @@ function edit(i){ editIdx=i; let b=data[i]; document.getElementById('judul').val
 function hapus(i){ if(confirm('Hapus berita "'+data[i].judul+'"?')){ data.splice(i,1); simpanLS(); tampil(); } }
 function batal(){ editIdx=-1; document.getElementById('judul').value=''; document.getElementById('isi').value=''; document.getElementById('foto').value=''; }
 tampil();
-</script></body></html>
+</script>
+<script>
+window.addEventListener('load', ()=>{
+  let cs=[...document.querySelectorAll('.card')];
+  let f=cs.find(c=>c.textContent.includes('Tambah / Edit'));
+  if(f) f.parentElement.appendChild(f);
+});
+</script>
+</body></html>
