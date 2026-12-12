@@ -348,10 +348,15 @@ try{
   cloudDB = firebase.database();
   cloudDB.ref('madin_v32').on('value', snap=>{
     let d = snap.val(); if(!d) return;
-    santri=d.santri||santri; ustadz=d.ustadz||ustadz; nilai=d.nilai||nilai;
-    album=d.album||album; pengumuman=d.pengumuman||pengumuman;
-    tagihan=d.tagihan||tagihan; dokumen=d.dokumen||dokumen;
-    absen=d.absen||absen; jadwal=d.jadwal||jadwal;
+    if(d.santri && d.santri.length>0) santri=d.santri;
+if(d.ustadz && d.ustadz.length>0) ustadz=d.ustadz;
+if(d.nilai && d.nilai.length>0) nilai=d.nilai;
+if(d.pengumuman && d.pengumuman.length>0) pengumuman=d.pengumuman;
+if(d.tagihan && d.tagihan.length>0) tagihan=d.tagihan;
+if(d.album && d.album.length>0) album=d.album;
+if(d.dokumen && d.dokumen.length>0) dokumen=d.dokumen;
+if(d.absen && d.absen.length>0) absen=d.absen;
+if(d.jadwal && d.jadwal.length>0) jadwal=d.jadwal;
     try{ renderPengumuman(); renderPengumumanHome(); renderTagihan(); updateStats(); }catch(e){}
   });
 }catch(e){ console.log(e); }
