@@ -331,7 +331,35 @@ let pengumuman=loadKey('pengumuman_v31',['pengumuman_v30'],[]);
 let dokumen=loadKey('dokumen_v31',['dokumen_v30'],[]);
 let absen=loadKey('absen_v31',['absen_v30'],{});
 let tagihan=loadKey('tagihan_v31',['tagihan_v30'],[]);
-function saveAll31(){localStorage.setItem('santri_v31',JSON.stringify(santri));localStorage.setItem('ustadz_v31',JSON.stringify(ustadz));localStorage.setItem('nilai_v31',JSON.stringify(nilai));localStorage.setItem('album_v31',JSON.stringify(album));localStorage.setItem('jadwal_v31',JSON.stringify(jadwal));localStorage.setItem('pengumuman_v31',JSON.stringify(pengumuman));localStorage.setItem('dokumen_v31',JSON.stringify(dokumen));localStorage.setItem('absen_v31',JSON.stringify(absen));localStorage.setItem('tagihan_v31',JSON.stringify(tagihan));localStorage.setItem('mapelPerKelas_v31',JSON.stringify(mapelPerKelas));}
+// === CLOUD - BEN EDITAN KETOK NENG KABEH WALI MURID ===
+const firebaseConfig = {
+  apiKey: "AIzaSyC63luxQwBRHeQgBDt0zCvm3X-j-NmbkAQ",
+  authDomain: "mdt-raudlotul-muta-alimin.firebaseapp.com",
+  databaseURL: "https://mdt-raudlotul-muta-alimin-default-rtdb.firebaseio.com",
+  projectId: "mdt-raudlotul-muta-alimin",
+  storageBucket: "mdt-raudlotul-muta-alimin.firebasestorage.app",
+  messagingSenderId: "47791362549",
+  appId: "1:47791362549:web:24b3601213938e6080d0bc",
+  measurementId: "G-YFLX3S9SFB"
+};
+let cloudDB = null;
+try{
+  firebase.initializeApp(firebaseConfig);
+  cloudDB = firebase.database();
+  cloudDB.ref('madin_v32').on('value', snap=>{
+    let d = snap.val(); if(!d) return;
+    santri=d.santri||santri; ustadz=d.ustadz||ustadz; nilai=d.nilai||nilai;
+    album=d.album||album; pengumuman=d.pengumuman||pengumuman;
+    tagihan=d.tagihan||tagihan; dokumen=d.dokumen||dokumen;
+    absen=d.absen||absen; jadwal=d.jadwal||jadwal;
+    try{ renderPengumuman(); renderPengumumanHome(); renderTagihan(); updateStats(); }catch(e){}
+  });
+}catch(e){ console.log(e); }
+function cloudSave(){
+  if(!cloudDB) return;
+  cloudDB.ref('madin_v32').set({santri,ustadz,nilai,album,jadwal,pengumuman,dokumen,absen,tagihan,mapelPerKelas,updatedAt:Date.now()});
+}
+function saveAll31(){localStorage.setItem('santri_v31',JSON.stringify(santri));localStorage.setItem('ustadz_v31',JSON.stringify(ustadz));localStorage.setItem('nilai_v31',JSON.stringify(nilai));localStorage.setItem('album_v31',JSON.stringify(album));localStorage.setItem('jadwal_v31',JSON.stringify(jadwal));localStorage.setItem('pengumuman_v31',JSON.stringify(pengumuman));localStorage.setItem('dokumen_v31',JSON.stringify(dokumen));localStorage.setItem('absen_v31',JSON.stringify(absen));localStorage.setItem('tagihan_v31',JSON.stringify(tagihan));localStorage.setItem('mapelPerKelas_v31',JSON.stringify(mapelPerKelas)); cloudSave();}
 // === PENGUMUMAN ===
 function addPengumuman(){if(!pJudul.value.trim())return alert('Isi judul dulu!');let f=pFoto.files[0];let simpan=(foto)=>{pengumuman.unshift({judul:pJudul.value.trim(),tgl:pTgl.value||new Date().toISOString().slice(0,10),isi:pIsi.value.trim(),penting:pPenting.value,foto:foto||''});saveAll31();renderPengumuman();renderPengumumanHome();alert('✔ Pengumuman ditampilkan!');pFoto.value='';};if(f){let r=new FileReader();r.onload=e=>simpan(e.target.result);r.readAsDataURL(f);}else simpan('');}
 function delPengumuman(i){if(confirm('Hapus pengumuman iki?')){pengumuman.splice(i,1);saveAll31();renderPengumuman();renderPengumumanHome();}}
@@ -591,4 +619,6 @@ isiJadwalSokoFoto();
     line-height: 1.3 !important;
   }
 </style>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 </body></html>
