@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aplikasi Madin - MDT Raudlotul Muta'alimin</title>
+<title>Aplikasi Madin - MDT Raudlotul Muta'alimin</title><script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 #listPendaftar{overflow-x:auto; width:100%;}
 #listPendaftar{overflow-x:auto}
@@ -348,8 +348,8 @@ try{
   cloudDB = firebase.database();
   cloudDB.ref('madin_v32').on('value', snap=>{
     let d = snap.val(); if(!d) return;
-    if(d.santri && d.santri.length>0) santri=d.santri;
-if(d.ustadz && d.ustadz.length>0) ustadz=d.ustadz;
+    if(d.santri) santri=Array.isArray(d.santri)?d.santri:Object.values(d.santri);
+if(d.ustadz) ustadz=Array.isArray(d.ustadz)?d.ustadz:Object.values(d.ustadz);
 if(d.nilai && d.nilai.length>0) nilai=d.nilai;
 if(d.pengumuman && d.pengumuman.length>0) pengumuman=d.pengumuman;
 if(d.tagihan && d.tagihan.length>0) tagihan=d.tagihan;
@@ -357,7 +357,7 @@ if(d.album && d.album.length>0) album=d.album;
 if(d.dokumen && d.dokumen.length>0) dokumen=d.dokumen;
 if(d.absen && d.absen.length>0) absen=d.absen;
 if(d.jadwal && d.jadwal.length>0) jadwal=d.jadwal;
-    try{ renderPengumuman(); renderPengumumanHome(); renderTagihan(); updateStats(); }catch(e){}
+    try{ renderSantri(); renderUstadz(); renderPengumuman(); renderPengumumanHome(); renderTagihan(); updateStats(); }catch(e){}
   });
 }catch(e){ console.log(e); }
 function cloudSave(){
